@@ -1,4 +1,4 @@
-﻿---
+---
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 import ProjectStage from './ProjectStage.astro';
@@ -149,7 +149,7 @@ const Heading = headingLevel;
     border-radius: var(--radius-pill);
     font-size: var(--text-sm);
     font-weight: 600;
-    background: var(--white);
+    background: var(--surface);
     border: 1px solid var(--line);
     box-shadow: var(--shadow-xs);
   }
@@ -180,11 +180,11 @@ const Heading = headingLevel;
     width: 2.4rem;
     height: 2.4rem;
     border-radius: 12px;
-    color: #191b4c;
-    background: linear-gradient(150deg, #fff, var(--tone-a));
+    color: var(--ink);
+    background: linear-gradient(150deg, var(--surface), color-mix(in srgb, var(--tone-a) 45%, var(--surface)));
     box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.9),
-      0 6px 14px -8px rgb(25 27 76 / 0.35);
+      inset 0 0 0 1px var(--hi),
+      0 6px 14px -8px var(--shadow-deep);
     transition: transform var(--dur-base) var(--ease-out);
   }
 

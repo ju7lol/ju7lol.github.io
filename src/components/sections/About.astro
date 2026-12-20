@@ -118,7 +118,7 @@ const focusTones = ['var(--sky), var(--lavender)', 'var(--mint), var(--lime)', '
     height: 0.9rem;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #fff 0 18%, transparent 45%), linear-gradient(135deg, var(--tone));
-    box-shadow: 0 0 0 5px var(--bg), 0 4px 14px -2px rgb(182 160 255 / 0.6);
+    box-shadow: 0 0 0 5px var(--bg), 0 4px 12px -3px var(--shadow-deep);
   }
 
   .about__focus-title {
@@ -148,12 +148,12 @@ const focusTones = ['var(--sky), var(--lavender)', 'var(--mint), var(--lime)', '
     border-radius: 42% 58% 63% 37% / 45% 38% 62% 55%;
     background:
       radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.95) 0 6%, transparent 30%),
-      radial-gradient(circle at 70% 75%, rgb(255 173 130 / 0.7), transparent 55%),
-      linear-gradient(140deg, var(--ice), var(--lavender) 45%, var(--bubblegum));
+      var(--pearl),
+      linear-gradient(140deg, #f7f8fa, #c2c7cf 40%, #ffffff 62%, #9aa0ab);
     box-shadow:
-      inset -18px -24px 50px rgb(120 90 200 / 0.25),
+      inset -18px -24px 50px rgb(40 44 56 / 0.25),
       inset 14px 16px 40px rgb(255 255 255 / 0.7),
-      0 40px 80px -30px rgb(182 160 255 / 0.6);
+      0 40px 80px -30px var(--shadow-deep);
     opacity: 0.75;
     animation: morph 18s var(--ease-in-out) infinite alternate;
   }

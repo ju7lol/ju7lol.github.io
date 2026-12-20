@@ -93,7 +93,51 @@ function initMobileMenu() {
   });
 }
 
+type Theme = 'light' | 'dark';
+
+function initTheme() {
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const meta = document.querySelector<HTMLMetaElement>('[data-theme-color]');
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const apply = (theme: Theme) => {
+    root.dataset.theme = theme;
+    meta?.setAttribute('content', theme === 'dark' ? '#0C0D10' : '#F4F5F7');
+    if (toggle) {
+      toggle.setAttribute('aria-label', (theme === 'dark' ? toggle.dataset.labelLight : toggle.dataset.labelDark) ?? '');
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    }
+  };
+
+  const stored = (): Theme | null => {
+    try {
+      const value = localStorage.getItem('theme');
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  apply(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+  toggle?.addEventListener('click', () => {
+    const next: Theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* storage unavailable: the choice lasts for this page view */
+    }
+  });
+
+  system.addEventListener('change', (e) => {
+    if (!stored()) apply(e.matches ? 'dark' : 'light');
+  });
+}
+
 export function initNavigation() {
+  initTheme();
   initScrollState();
   initActiveSection();
   initMobileMenu();

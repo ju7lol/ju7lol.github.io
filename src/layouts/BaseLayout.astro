@@ -43,8 +43,8 @@ reportMissingIdentity(missingIdentityFields());
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={displayName} />
-    <meta name="theme-color" content="#F7F8FA" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F4F5F7" data-theme-color />
+    <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -73,7 +73,22 @@ reportMissingIdentity(missingIdentityFields());
     {structuredData && <script type="application/ld+json" set:html={structuredData} />}
 
     <script is:inline>
-      document.documentElement.classList.add('js');
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        let stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch {}
+        const theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        root.dataset.theme = theme;
+        document.querySelector('[data-theme-color]')?.setAttribute('content', theme === 'dark' ? '#0C0D10' : '#F4F5F7');
+      })();
     </script>
   </head>
   <body>

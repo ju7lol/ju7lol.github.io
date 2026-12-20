@@ -10,6 +10,7 @@ export const en = {
     cta: 'Get in touch',
     menu: 'Menu',
     close: 'Close',
+    theme: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
   },
   hero: {
     eyebrow: 'Independent Developer & Creator',

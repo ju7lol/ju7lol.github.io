@@ -56,7 +56,7 @@ export const site: SiteConfig = {
     ogImageAlt: 'Ideas into digital experiences — portfolio of an independent developer and creator.',
     twitterHandle: '', // PLACEHOLDER: @handle
   },
-  email: '', // PLACEHOLDER: public contact email
+  email: 'ju7lol@outlook.com',
   socials: [
     { id: 'github', label: 'GitHub', url: '' }, // PLACEHOLDER
     { id: 'linkedin', label: 'LinkedIn', url: '' }, // PLACEHOLDER

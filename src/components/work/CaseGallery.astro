@@ -116,9 +116,9 @@ const groups = (['web', 'mobile'] as MediaPlatform[])
     display: flex;
     flex-direction: column;
     border-radius: var(--radius-lg);
-    background: var(--white);
+    background: var(--surface);
     box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.9),
+      inset 0 0 0 1px var(--hi),
       var(--shadow-md);
     overflow: hidden;
   }
@@ -149,7 +149,7 @@ const groups = (['web', 'mobile'] as MediaPlatform[])
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: rgb(32 35 52 / 0.12);
+    background: var(--line-strong);
   }
 
   figcaption {
@@ -163,7 +163,7 @@ const groups = (['web', 'mobile'] as MediaPlatform[])
   }
 
   .frame--slot {
-    background: rgb(255 255 255 / 0.5);
+    background: var(--hi-soft);
     box-shadow: none;
     border: 1.5px dashed var(--line-strong);
   }
@@ -178,8 +178,8 @@ const groups = (['web', 'mobile'] as MediaPlatform[])
     text-align: center;
     color: var(--ink-muted);
     background:
-      radial-gradient(60% 60% at 30% 30%, rgb(217 232 255 / 0.7), transparent),
-      radial-gradient(50% 50% at 75% 70%, rgb(182 160 255 / 0.25), transparent);
+      radial-gradient(60% 60% at 30% 30%, var(--fill), transparent),
+      radial-gradient(50% 50% at 75% 70%, var(--fill), transparent);
   }
 
   .gallery__group--mobile .frame__slot {

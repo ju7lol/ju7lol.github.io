@@ -51,10 +51,10 @@ const hasScreens = Boolean(web || mobile);
   .shots__frame {
     margin: 0;
     overflow: hidden;
-    background: #fff;
+    background: var(--surface);
     box-shadow:
-      0 40px 90px -40px rgb(40 40 110 / 0.45),
-      0 0 0 1px rgb(255 255 255 / 0.9);
+      0 40px 90px -40px var(--shadow-deep),
+      0 0 0 1px var(--hi);
     transform: translate3d(calc(var(--px) * var(--depth) * 14px), calc(var(--py) * var(--depth) * 10px), 0);
   }
 
@@ -91,6 +91,6 @@ const hasScreens = Boolean(web || mobile);
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: rgb(32 35 52 / 0.12);
+    background: var(--line-strong);
   }
 </style>

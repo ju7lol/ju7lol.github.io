@@ -80,12 +80,12 @@ button {
 }
 
 ::selection {
-  background: rgb(182 160 255 / 0.35);
+  background: light-dark(rgb(154 160 171 / 0.35), rgb(200 205 214 / 0.3));
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--lavender);
+  outline: 2px solid var(--ink-muted);
   outline-offset: 4px;
   border-radius: 8px;
 }
@@ -110,7 +110,7 @@ button {
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-pill);
   background: var(--ink);
-  color: var(--white);
+  color: var(--on-ink);
   font-weight: 600;
   transform: translateY(-200%);
   transition: transform var(--dur-fast) var(--ease-out);
@@ -222,8 +222,8 @@ button {
   border-radius: inherit;
   pointer-events: none;
   background:
-    radial-gradient(240px circle at var(--mx) var(--my), rgb(255 255 255 / 0.85), transparent 60%),
-    radial-gradient(420px circle at var(--mx) var(--my), rgb(182 160 255 / 0.22), rgb(101 201 237 / 0.12) 40%, transparent 70%);
+    radial-gradient(240px circle at var(--mx) var(--my), var(--hi), transparent 60%),
+    radial-gradient(420px circle at var(--mx) var(--my), light-dark(rgb(154 160 171 / 0.16), rgb(255 255 255 / 0.05)), transparent 70%);
   opacity: 0;
   transition: opacity var(--dur-base) var(--ease-out);
 }
@@ -275,9 +275,9 @@ button {
 }
 
 .btn--primary {
-  color: var(--white);
+  color: var(--on-ink);
   background: var(--ink);
-  box-shadow: 0 10px 30px -12px rgb(32 35 52 / 0.55);
+  box-shadow: 0 10px 30px -12px var(--shadow-deep);
 }
 
 .btn--primary::before {
@@ -286,14 +286,14 @@ button {
   inset: -2px;
   z-index: -1;
   border-radius: inherit;
-  background: var(--aurora-full);
+  background: var(--chrome);
   filter: blur(14px);
   opacity: 0;
   transition: opacity var(--dur-base) var(--ease-out);
 }
 
 .btn--primary .btn__icon {
-  background: rgb(255 255 255 / 0.14);
+  background: light-dark(rgb(255 255 255 / 0.14), rgb(0 0 0 / 0.08));
 }
 
 .btn--glass {
@@ -306,7 +306,7 @@ button {
 }
 
 .btn--glass .btn__icon {
-  background: rgb(32 35 52 / 0.06);
+  background: var(--fill);
 }
 
 @media (hover: hover) {
@@ -347,7 +347,7 @@ button {
   height: 0.55rem;
   border-radius: 50%;
   background: var(--aurora-warm);
-  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.9), 0 0 16px rgb(255 143 199 / 0.6);
+  box-shadow: 0 0 0 4px var(--hi), 0 0 12px rgb(255 143 199 / 0.35);
 }
 
 .section-label__index {

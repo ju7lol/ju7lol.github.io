@@ -1,8 +1,18 @@
 # ju7lol — Developer Portfolio
 
-Soft Futurism / Liquid Glass / Pastel Aurora. Static site built with [Astro](https://astro.build) 7 and
+Soft Futurism / Liquid Glass / Silver. Static site built with [Astro](https://astro.build) 7 and
 TypeScript. No UI framework runtime: every section is an Astro component and motion is handled by a small
 vanilla TypeScript module.
+
+## Themes
+
+- White–silver–grey base with a graphite dark theme. Pastel colours are accents only (section dots,
+  capability icons, architecture nodes, hero toggles, contribution icons).
+- All neutrals are tokens in `src/styles/tokens.css` defined with `light-dark()`; switching theme only
+  changes `color-scheme` on `<html>` (`data-theme="light" | "dark"`).
+- The header toggle stores the choice in `localStorage`; without a stored choice the site follows the
+  system preference. An inline script applies the theme before first paint (no flash).
+- The RORI interface concept is pinned to `color-scheme: light` because it depicts the product's light UI.
 
 ## Requirements
 
@@ -58,7 +68,7 @@ invented. The build prints a warning listing the fields that are still empty.
 | `person.name`            | Display name, `<meta name="author">`, Person structured data         |
 | `person.handle`          | Fallback display name (currently `ju7lol`, provisional)              |
 | `url` (https)            | Canonical, `og:url`, absolute `og:image`, sitemap, robots sitemap line, WebSite JSON-LD |
-| `email`                  | Primary "Get in touch" action and footer link                        |
+| `email`                  | Primary "Get in touch" action and footer link (set)                  |
 | `socials.*.url`          | Contact links, footer links and `sameAs` in structured data          |
 | `seo.twitterHandle`      | `twitter:site` / `twitter:creator`                                   |
 

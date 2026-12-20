@@ -1,11 +1,14 @@
 /* ==========================================================================
-   Design tokens — Soft Futurism / Liquid Glass / Pastel Aurora
+   Design tokens — Soft Futurism / Liquid Glass / Silver
+   Neutral white–silver–graphite base; pastel accents are reserved for small
+   details (dots, icons, toggles, nodes). Every neutral resolves through
+   light-dark(), so the dark theme only flips `color-scheme`.
    ========================================================================== */
 
 :root {
-  /* ---- Palette ---------------------------------------------------------- */
-  --cloud: #f7f8fa;
-  --white: #ffffff;
+  color-scheme: light dark;
+
+  /* ---- Accents (use sparingly) ------------------------------------------ */
   --ice: #d9e8ff;
   --mint: #74dcc0;
   --lavender: #b6a0ff;
@@ -13,53 +16,79 @@
   --coral: #ffad82;
   --lime: #a8e878;
   --sky: #65c9ed;
-  --ink: #202334;
 
-  --ink-80: rgb(32 35 52 / 0.8);
-  --ink-muted: #5b6075;
-  --ink-faint: #6e7388;
-  --line: rgb(32 35 52 / 0.08);
-  --line-strong: rgb(32 35 52 / 0.14);
+  /* ---- Neutrals --------------------------------------------------------- */
+  --white: #ffffff;
+  --cloud: light-dark(#f4f5f7, #0c0d10);
+  --bg: var(--cloud);
+  --ink: light-dark(#1a1c22, #eceef2);
+  --ink-80: light-dark(rgb(26 28 34 / 0.8), rgb(236 238 242 / 0.8));
+  --ink-muted: light-dark(#5a5f6b, #a4a9b4);
+  --ink-faint: light-dark(#6c717d, #878c98);
+  --on-ink: light-dark(#ffffff, #111216);
+  --line: light-dark(rgb(26 28 34 / 0.08), rgb(255 255 255 / 0.08));
+  --line-strong: light-dark(rgb(26 28 34 / 0.14), rgb(255 255 255 / 0.15));
 
   /* ---- Surfaces --------------------------------------------------------- */
-  --bg: var(--cloud);
-  --surface: rgb(255 255 255 / 0.62);
-  --surface-strong: rgb(255 255 255 / 0.82);
+  --surface: light-dark(#ffffff, #17181c);
+  --surface-2: light-dark(#eceef2, #202227);
+  --surface-strong: light-dark(rgb(255 255 255 / 0.85), rgb(28 30 35 / 0.88));
+  --fill: light-dark(rgb(26 28 34 / 0.05), rgb(255 255 255 / 0.06));
+  --hi: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.1));
+  --hi-strong: light-dark(#ffffff, rgb(255 255 255 / 0.2));
+  --hi-soft: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.04));
+  --frost-1: light-dark(rgb(255 255 255 / 0.74), rgb(44 46 53 / 0.55));
+  --frost-2: light-dark(rgb(255 255 255 / 0.4), rgb(24 26 31 / 0.35));
 
-  /* ---- Gradients -------------------------------------------------------- */
+  /* ---- Silver / chrome -------------------------------------------------- */
+  --silver-1: light-dark(#ffffff, #464a52);
+  --silver-2: light-dark(#e6e8ec, #26282e);
+  --silver-3: light-dark(#c5c9d1, #5a5f69);
+  --silver-4: light-dark(#9aa0ab, #8a909b);
+  --chrome: linear-gradient(
+    160deg,
+    var(--silver-1),
+    var(--silver-2) 30%,
+    var(--silver-3) 52%,
+    var(--silver-1) 72%,
+    var(--silver-2)
+  );
+  --sheen-line: linear-gradient(90deg, transparent, var(--silver-3), var(--silver-4), var(--silver-3), transparent);
+  --metal-a: light-dark(#23262d, #ffffff);
+  --metal-b: light-dark(#8e94a0, #8e94a0);
+  --metal-c: light-dark(#4b505a, #d4d7de);
+  --metal-text: linear-gradient(100deg, var(--metal-a) 0%, var(--metal-b) 42%, var(--metal-c) 68%, var(--metal-a) 100%);
+  --aurora-text: var(--metal-text);
+  /* Pearl tint layered over chrome for the few iridescent objects. */
+  --pearl: conic-gradient(
+    from 200deg,
+    rgb(101 201 237 / 0.28),
+    rgb(182 160 255 / 0.28),
+    rgb(255 143 199 / 0.22),
+    rgb(116 220 192 / 0.24),
+    rgb(101 201 237 / 0.28)
+  );
+
+  /* ---- Accent gradients (small details only) ---------------------------- */
   --aurora-warm: linear-gradient(135deg, var(--coral), var(--bubblegum) 48%, var(--lavender));
   --aurora-cool: linear-gradient(135deg, var(--sky), var(--mint) 50%, var(--lime));
-  --aurora-full: linear-gradient(
-    115deg,
-    var(--sky),
-    var(--lavender) 28%,
-    var(--bubblegum) 52%,
-    var(--coral) 74%,
-    var(--mint)
-  );
-  --aurora-text: linear-gradient(100deg, #5a8cff 0%, #9a7bff 35%, #f36fb2 68%, #ff9a6a 100%);
-  --iridescent: conic-gradient(
-    from 180deg,
-    rgb(101 201 237 / 0.55),
-    rgb(182 160 255 / 0.55),
-    rgb(255 143 199 / 0.5),
-    rgb(255 173 130 / 0.45),
-    rgb(116 220 192 / 0.5),
-    rgb(101 201 237 / 0.55)
-  );
 
   /* ---- Glass ------------------------------------------------------------ */
-  --glass-bg: linear-gradient(160deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.38));
-  --glass-border: rgb(255 255 255 / 0.85);
+  --glass-bg: linear-gradient(160deg, var(--frost-1), var(--frost-2));
+  --glass-border: var(--hi);
   --glass-blur: 22px;
-  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.35);
+  --glass-highlight:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.12)),
+    inset 0 -1px 0 light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.03));
 
-  /* ---- Shadows (ambient, never dark) ------------------------------------ */
-  --shadow-xs: 0 1px 2px rgb(32 35 52 / 0.04), 0 2px 8px rgb(32 35 52 / 0.04);
-  --shadow-sm: 0 2px 6px rgb(32 35 52 / 0.04), 0 10px 30px -8px rgb(32 35 52 / 0.08);
-  --shadow-md: 0 4px 12px rgb(32 35 52 / 0.04), 0 24px 60px -20px rgb(52 60 110 / 0.18);
-  --shadow-lg: 0 8px 24px rgb(32 35 52 / 0.04), 0 40px 100px -30px rgb(70 70 140 / 0.24);
-  --shadow-glow: 0 20px 60px -10px rgb(182 160 255 / 0.45), 0 10px 40px -12px rgb(255 143 199 / 0.35);
+  /* ---- Shadows ---------------------------------------------------------- */
+  --shadow-color: light-dark(rgb(26 28 34 / 0.05), rgb(0 0 0 / 0.35));
+  --shadow-deep: light-dark(rgb(40 44 56 / 0.2), rgb(0 0 0 / 0.55));
+  --shadow-xs: 0 1px 2px var(--shadow-color), 0 2px 8px var(--shadow-color);
+  --shadow-sm: 0 2px 6px var(--shadow-color), 0 10px 30px -8px var(--shadow-deep);
+  --shadow-md: 0 4px 12px var(--shadow-color), 0 24px 60px -20px var(--shadow-deep);
+  --shadow-lg: 0 8px 24px var(--shadow-color), 0 40px 100px -30px var(--shadow-deep);
+  --shadow-glow: 0 16px 44px -12px light-dark(rgb(40 44 56 / 0.35), rgb(255 255 255 / 0.12));
 
   /* ---- Typography ------------------------------------------------------- */
   --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -114,6 +143,14 @@
   --dur-slow: 900ms;
   --dur-reveal: 1100ms;
   --dur-ambient: 24s;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 @media (max-width: 720px) {

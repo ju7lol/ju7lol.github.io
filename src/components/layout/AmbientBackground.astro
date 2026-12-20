@@ -17,7 +17,7 @@
     overflow: hidden;
     pointer-events: none;
     background:
-      radial-gradient(120% 80% at 50% -10%, var(--white) 30%, transparent 70%),
+      radial-gradient(120% 80% at 50% -10%, light-dark(#ffffff, #1a1c21) 30%, transparent 70%),
       var(--bg);
   }
 
@@ -34,21 +34,21 @@
   .ambient__blob--a {
     top: -35vmax;
     right: -25vmax;
-    background: radial-gradient(closest-side, rgb(182 160 255 / 0.32), rgb(217 232 255 / 0.25) 45%, transparent);
+    background: radial-gradient(closest-side, light-dark(rgb(196 201 211 / 0.55), rgb(120 126 138 / 0.22)), light-dark(rgb(226 229 235 / 0.4), rgb(80 85 96 / 0.12)) 45%, transparent);
     animation: drift-a var(--dur-ambient) var(--ease-in-out) infinite alternate;
   }
 
   .ambient__blob--b {
     top: 45vh;
     left: -35vmax;
-    background: radial-gradient(closest-side, rgb(116 220 192 / 0.22), rgb(101 201 237 / 0.18) 50%, transparent);
+    background: radial-gradient(closest-side, light-dark(rgb(217 232 255 / 0.45), rgb(110 130 160 / 0.14)), light-dark(rgb(230 232 236 / 0.3), rgb(70 75 86 / 0.1)) 50%, transparent);
     animation: drift-b calc(var(--dur-ambient) * 1.3) var(--ease-in-out) infinite alternate;
   }
 
   .ambient__blob--c {
     bottom: -45vmax;
     right: -15vmax;
-    background: radial-gradient(closest-side, rgb(255 143 199 / 0.18), rgb(255 173 130 / 0.14) 50%, transparent);
+    background: radial-gradient(closest-side, light-dark(rgb(205 208 216 / 0.45), rgb(140 145 158 / 0.16)), light-dark(rgb(240 241 244 / 0.3), rgb(60 64 74 / 0.1)) 50%, transparent);
     animation: drift-c calc(var(--dur-ambient) * 1.15) var(--ease-in-out) infinite alternate;
   }
 
@@ -60,7 +60,7 @@
     height: 640px;
     margin: -320px 0 0 -320px;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(182 160 255 / 0.16), rgb(101 201 237 / 0.08) 50%, transparent);
+    background: radial-gradient(closest-side, light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.05)), light-dark(rgb(210 214 222 / 0.18), rgb(255 255 255 / 0.02)) 50%, transparent);
     opacity: 0;
     transform: translate3d(var(--cx, 50vw), var(--cy, 40vh), 0);
     transition: opacity 1.2s var(--ease-out);
@@ -74,7 +74,7 @@
   .ambient__grain {
     position: absolute;
     inset: 0;
-    opacity: 0.035;
+    opacity: 0.04;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
