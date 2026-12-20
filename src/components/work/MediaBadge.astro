@@ -1,0 +1,65 @@
+---
+interface Props {
+  kind: 'screenshot' | 'concept' | 'pending';
+  class?: string;
+}
+
+const { kind, class: className } = Astro.props;
+const labels = {
+  screenshot: 'Product screenshot',
+  concept: 'Interface concept',
+  pending: 'Screenshot placeholder',
+} as const;
+---
+
+<span class:list={['media-badge', `media-badge--${kind}`, className]}>
+  <span class="media-badge__dot" aria-hidden="true"></span>
+  {labels[kind]}
+</span>
+
+<style>
+  .media-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem 0.4rem 0.6rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: rgb(255 255 255 / 0.72);
+    border: 1px solid rgb(255 255 255 / 0.95);
+    box-shadow: var(--shadow-xs);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+  }
+
+  .media-badge__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+  }
+
+  .media-badge--screenshot .media-badge__dot {
+    background: var(--mint);
+    box-shadow: 0 0 0 3px rgb(116 220 192 / 0.25);
+  }
+
+  .media-badge--concept .media-badge__dot {
+    background: transparent;
+    border: 1.5px dashed var(--lavender);
+  }
+
+  .media-badge--pending {
+    color: var(--ink-muted);
+    border-style: dashed;
+    border-color: var(--line-strong);
+  }
+
+  .media-badge--pending .media-badge__dot {
+    background: var(--line-strong);
+  }
+</style>

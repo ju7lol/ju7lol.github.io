@@ -1,0 +1,489 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Button from '../../components/ui/Button.astro';
+import SectionLabel from '../../components/ui/SectionLabel.astro';
+import ProjectStage from '../../components/work/ProjectStage.astro';
+import ProjectLayers from '../../components/work/ProjectLayers.astro';
+import CaseGallery from '../../components/work/CaseGallery.astro';
+import { projects, caseStudyPath, type Project } from '../../data/projects';
+import { creativeWork } from '../../lib/seo';
+import { useTranslations } from '../../i18n';
+
+export const getStaticPaths = (() =>
+  projects.map((project) => ({ params: { slug: project.slug }, props: { project } }))) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const t = useTranslations();
+const cs = t.caseStudy;
+
+const description = `${project.summary} ${project.contribution}`;
+const stackNames = project.stack.map((s) => s.name);
+const stackByLayer = Object.entries(
+  project.stack.reduce<Record<string, string[]>>((acc, s) => {
+    (acc[s.layer] ??= []).push(s.name);
+    return acc;
+  }, {}),
+);
+
+const meta = [
+  { label: cs.meta.role, value: project.role },
+  { label: cs.meta.platforms, value: project.platforms.join(' · ') },
+  { label: cs.meta.stack, value: stackNames.join(' · ') },
+  { label: cs.meta.period, value: project.period },
+].filter((m) => m.value);
+
+const jsonLd = [
+  creativeWork({
+    name: project.name,
+    description,
+    path: caseStudyPath(project),
+    keywords: [...stackNames, ...project.areas.map((a) => a.title)],
+  }),
+];
+---
+
+<BaseLayout title={`${project.name} — ${cs.eyebrow}`} {description} ogType="article" {jsonLd} anchorBase="/">
+  <article class="case" aria-labelledby="case-title">
+    <header class="case__hero container" id="top">
+      <a class="case__back" href="/#work" data-reveal>
+        <Icon name="arrow-left" size={16} strokeWidth={2} />
+        {cs.back}
+      </a>
+      <p class="eyebrow case__eyebrow" data-reveal style="--reveal-i:1">
+        {cs.eyebrow} {project.index}
+        <span class="case__sep" aria-hidden="true"></span>
+        <span class="case__name">{project.name}</span>
+      </p>
+      <h1 id="case-title" class="case__title" data-reveal style="--reveal-i:2">
+        {project.tagline}
+      </h1>
+      <p class="lead case__summary" data-reveal style="--reveal-i:3">{project.summary}</p>
+
+      <dl class="case__meta" data-reveal style="--reveal-i:4">
+        {
+          meta.map((m) => (
+            <div>
+              <dt class="eyebrow">{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    <div class="container case__stage">
+      <ProjectStage project={project} eager />
+      {project.screenshots.length === 0 && project.visual && <p class="case__note">{cs.conceptNote}</p>}
+    </div>
+
+    <section class="section container case__overview" aria-labelledby="overview-title">
+      <div data-reveal>
+        <SectionLabel index="01" label={cs.overview} />
+      </div>
+      <h2 id="overview-title" class="sr-only">{cs.overview}</h2>
+      <div class="case__overview-text">
+        {
+          project.overview.map((p, i) => (
+            <p class:list={[i === 0 ? 'case__lede' : 'lead']} data-reveal style={`--reveal-i:${i + 1}`}>
+              {p}
+            </p>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section container case__contribution" aria-labelledby="contribution-title">
+      <div class="case__contribution-head">
+        <div data-reveal>
+          <SectionLabel index="02" label={cs.contribution.label} />
+        </div>
+        <h2 id="contribution-title" class="heading" data-reveal style="--reveal-i:1">
+          {cs.contribution.heading} <em class="serif aurora-text">{cs.contribution.accent}</em>
+        </h2>
+        <p class="lead" data-reveal style="--reveal-i:2">{project.contribution}</p>
+      </div>
+
+      <ol class="areas" role="list">
+        {
+          project.areas.map((area, i) => (
+            <li class="area" data-reveal style={`--reveal-i:${i % 2}`}>
+              <span class="area__icon" aria-hidden="true">
+                <Icon name={area.icon} size={20} />
+              </span>
+              <div class="area__body">
+                <h3 class="area__title">
+                  <span class="area__index">{String(i + 1).padStart(2, '0')}</span>
+                  {area.title}
+                </h3>
+                <p>{area.text}</p>
+                <ul class="area__tags" role="list">
+                  {area.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    {
+      (project.screenshots.length > 0 || import.meta.env.DEV) && (
+        <section class="section container" aria-labelledby="product-title">
+          <div class="case__section-head">
+            <div data-reveal>
+              <SectionLabel index="03" label={cs.product.label} />
+            </div>
+            <h2 id="product-title" class="heading" data-reveal style="--reveal-i:1">
+              {cs.product.heading} <em class="serif aurora-text">{cs.product.accent}</em>
+            </h2>
+          </div>
+          <CaseGallery project={project} />
+        </section>
+      )
+    }
+
+    <section class="section container case__architecture" aria-labelledby="architecture-title">
+      <div class="case__section-head">
+        <div data-reveal>
+          <SectionLabel index={project.screenshots.length > 0 || import.meta.env.DEV ? '04' : '03'} label={cs.architecture.label} />
+        </div>
+        <h2 id="architecture-title" class="heading" data-reveal style="--reveal-i:1">
+          {cs.architecture.heading} <em class="serif aurora-text">{cs.architecture.accent}</em>
+        </h2>
+      </div>
+
+      <ProjectLayers layers={project.layers} title={t.work.architectureTitle} />
+
+      <div class="stack">
+        <p class="eyebrow stack__title" data-reveal>{cs.stackByLayer}</p>
+        <dl>
+          {
+            stackByLayer.map(([layer, names], i) => (
+              <div class="stack__row" data-reveal style={`--reveal-i:${i % 3}`}>
+                <dt>{layer}</dt>
+                <dd>
+                  {names.map((n) => (
+                    <span>{n}</span>
+                  ))}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="section container case__next" aria-labelledby="next-title">
+      <div class="case__next-card glass" data-reveal="scale">
+        <h2 id="next-title" class="heading">
+          {cs.next.heading} <em class="serif aurora-text">{cs.next.accent}</em>
+        </h2>
+        <div class="case__next-actions">
+          <Button href="/#contact" data-magnetic>{cs.next.cta}</Button>
+          <Button href="/#work" variant="glass" icon="arrow-left">{cs.next.back}</Button>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .case__hero {
+    padding-top: clamp(8rem, 6rem + 6vw, 11rem);
+    padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+
+  .case__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem 0.5rem 0.7rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: rgb(255 255 255 / 0.6);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    transition:
+      color var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  .case__back:hover {
+    color: var(--ink);
+    transform: translateX(-2px);
+  }
+
+  .case__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .case__sep {
+    width: 1.5rem;
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  .case__name {
+    color: var(--ink);
+  }
+
+  .case__title {
+    max-width: 16ch;
+    margin-top: 1.25rem;
+    font-size: clamp(2.6rem, 1.4rem + 5vw, 5.6rem);
+    font-weight: 560;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .case__summary {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+  }
+
+  .case__meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1.25rem 2rem;
+    margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .case__meta dt {
+    margin-bottom: 0.4rem;
+  }
+
+  .case__meta dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .case__note {
+    max-width: 40rem;
+    margin-top: 1rem;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  /* ---- Overview -------------------------------------------------------- */
+  .case__overview {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-6);
+  }
+
+  .case__overview > div:first-child {
+    grid-column: 1 / span 3;
+  }
+
+  .case__overview-text {
+    grid-column: 5 / -1;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .case__lede {
+    font-size: clamp(1.4rem, 1rem + 1.4vw, 2.1rem);
+    font-weight: 520;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  /* ---- Contribution ---------------------------------------------------- */
+  .case__contribution-head,
+  .case__section-head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 46rem;
+    margin-bottom: clamp(2.5rem, 2rem + 3vw, 4rem);
+  }
+
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .area {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .area__icon {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 14px;
+    color: #191b4c;
+    background: linear-gradient(150deg, #fff, var(--ice));
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.9),
+      0 8px 18px -10px rgb(25 27 76 / 0.4);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .area:nth-child(4n + 2) .area__icon {
+    background: linear-gradient(150deg, #fff, color-mix(in srgb, var(--lavender) 45%, #fff));
+  }
+
+  .area:nth-child(4n + 3) .area__icon {
+    background: linear-gradient(150deg, #fff, color-mix(in srgb, var(--mint) 45%, #fff));
+  }
+
+  .area:nth-child(4n) .area__icon {
+    background: linear-gradient(150deg, #fff, color-mix(in srgb, var(--bubblegum) 35%, #fff));
+  }
+
+  @media (hover: hover) {
+    .area:hover .area__icon {
+      transform: translateY(-2px) rotate(-6deg);
+    }
+  }
+
+  .area__title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: var(--text-lg);
+    font-weight: 620;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .area__index {
+    font-size: var(--text-xs);
+    font-weight: 650;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .area__body p {
+    margin-top: 0.4rem;
+    color: var(--ink-muted);
+  }
+
+  .area__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.85rem 0 0;
+    padding: 0;
+  }
+
+  .area__tags li {
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  /* ---- Stack ----------------------------------------------------------- */
+  .stack {
+    margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+
+  .stack__title {
+    margin-bottom: 1rem;
+  }
+
+  .stack dl {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .stack__row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) 3fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stack__row dt {
+    font-weight: 620;
+  }
+
+  .stack__row dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .stack__row dd span {
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-xs);
+  }
+
+  /* ---- Next ------------------------------------------------------------ */
+  .case__next-card {
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
+    padding: clamp(2.5rem, 1.5rem + 5vw, 5rem) clamp(1.25rem, 1rem + 3vw, 4rem);
+    border-radius: var(--radius-2xl);
+    text-align: center;
+    box-shadow: var(--glass-highlight), var(--shadow-lg);
+  }
+
+  .case__next-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 960px) {
+    .case__overview > div:first-child,
+    .case__overview-text {
+      grid-column: 1 / -1;
+    }
+
+    .areas {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .stack__row {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    .case__next-actions,
+    .case__next-actions :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

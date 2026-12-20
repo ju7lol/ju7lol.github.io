@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Design tokens — Soft Futurism / Liquid Glass / Pastel Aurora
+   ========================================================================== */
+
+:root {
+  /* ---- Palette ---------------------------------------------------------- */
+  --cloud: #f7f8fa;
+  --white: #ffffff;
+  --ice: #d9e8ff;
+  --mint: #74dcc0;
+  --lavender: #b6a0ff;
+  --bubblegum: #ff8fc7;
+  --coral: #ffad82;
+  --lime: #a8e878;
+  --sky: #65c9ed;
+  --ink: #202334;
+
+  --ink-80: rgb(32 35 52 / 0.8);
+  --ink-muted: #5b6075;
+  --ink-faint: #6e7388;
+  --line: rgb(32 35 52 / 0.08);
+  --line-strong: rgb(32 35 52 / 0.14);
+
+  /* ---- Surfaces --------------------------------------------------------- */
+  --bg: var(--cloud);
+  --surface: rgb(255 255 255 / 0.62);
+  --surface-strong: rgb(255 255 255 / 0.82);
+
+  /* ---- Gradients -------------------------------------------------------- */
+  --aurora-warm: linear-gradient(135deg, var(--coral), var(--bubblegum) 48%, var(--lavender));
+  --aurora-cool: linear-gradient(135deg, var(--sky), var(--mint) 50%, var(--lime));
+  --aurora-full: linear-gradient(
+    115deg,
+    var(--sky),
+    var(--lavender) 28%,
+    var(--bubblegum) 52%,
+    var(--coral) 74%,
+    var(--mint)
+  );
+  --aurora-text: linear-gradient(100deg, #5a8cff 0%, #9a7bff 35%, #f36fb2 68%, #ff9a6a 100%);
+  --iridescent: conic-gradient(
+    from 180deg,
+    rgb(101 201 237 / 0.55),
+    rgb(182 160 255 / 0.55),
+    rgb(255 143 199 / 0.5),
+    rgb(255 173 130 / 0.45),
+    rgb(116 220 192 / 0.5),
+    rgb(101 201 237 / 0.55)
+  );
+
+  /* ---- Glass ------------------------------------------------------------ */
+  --glass-bg: linear-gradient(160deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.38));
+  --glass-border: rgb(255 255 255 / 0.85);
+  --glass-blur: 22px;
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.35);
+
+  /* ---- Shadows (ambient, never dark) ------------------------------------ */
+  --shadow-xs: 0 1px 2px rgb(32 35 52 / 0.04), 0 2px 8px rgb(32 35 52 / 0.04);
+  --shadow-sm: 0 2px 6px rgb(32 35 52 / 0.04), 0 10px 30px -8px rgb(32 35 52 / 0.08);
+  --shadow-md: 0 4px 12px rgb(32 35 52 / 0.04), 0 24px 60px -20px rgb(52 60 110 / 0.18);
+  --shadow-lg: 0 8px 24px rgb(32 35 52 / 0.04), 0 40px 100px -30px rgb(70 70 140 / 0.24);
+  --shadow-glow: 0 20px 60px -10px rgb(182 160 255 / 0.45), 0 10px 40px -12px rgb(255 143 199 / 0.35);
+
+  /* ---- Typography ------------------------------------------------------- */
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+  --text-2xl: clamp(2.2rem, 1.6rem + 2.8vw, 4rem);
+  --text-3xl: clamp(2.8rem, 1.6rem + 5.2vw, 6rem);
+  --text-display: clamp(3.1rem, 1.4rem + 7.4vw, 8.4rem);
+
+  --leading-tight: 0.96;
+  --leading-snug: 1.15;
+  --leading-body: 1.6;
+  --tracking-display: -0.045em;
+  --tracking-tight: -0.025em;
+  --tracking-label: 0.18em;
+
+  /* ---- Spacing ---------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(6rem, 4rem + 9vw, 12rem);
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --container: 1320px;
+
+  /* ---- Radii ------------------------------------------------------------ */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --radius-2xl: 56px;
+  --radius-pill: 999px;
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-fast: 220ms;
+  --dur-base: 480ms;
+  --dur-slow: 900ms;
+  --dur-reveal: 1100ms;
+  --dur-ambient: 24s;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --glass-blur: 16px;
+  }
+}

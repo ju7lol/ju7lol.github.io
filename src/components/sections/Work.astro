@@ -1,0 +1,57 @@
+---
+import SectionLabel from '../ui/SectionLabel.astro';
+import ProjectFeature from '../work/ProjectFeature.astro';
+import { useTranslations } from '../../i18n';
+import { projects } from '../../data/projects';
+
+const t = useTranslations();
+---
+
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <header class="work__head">
+      <div data-reveal>
+        <SectionLabel index="03" label={t.work.label} />
+      </div>
+      <h2 id="work-title" class="heading work__title" data-reveal style="--reveal-i:1">
+        {t.work.heading.before} <em class="serif aurora-text">{t.work.heading.accent}</em>
+      </h2>
+      <p class="lead work__intro" data-reveal style="--reveal-i:2">{t.work.intro}</p>
+    </header>
+
+    {projects.map((project) => <ProjectFeature project={project} total={projects.length} />)}
+  </div>
+</section>
+
+<style>
+  .work__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-6);
+    align-items: end;
+    margin-bottom: clamp(3rem, 2rem + 4vw, 5.5rem);
+  }
+
+  .work__head > div {
+    grid-column: 1 / -1;
+  }
+
+  .work__title {
+    grid-column: 1 / span 7;
+  }
+
+  .work__intro {
+    grid-column: 9 / -1;
+  }
+
+  @media (max-width: 960px) {
+    .work__title,
+    .work__intro {
+      grid-column: 1 / -1;
+    }
+
+    .work__intro {
+      max-width: 32rem;
+    }
+  }
+</style>

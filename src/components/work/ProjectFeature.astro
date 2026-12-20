@@ -1,0 +1,213 @@
+﻿---
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import ProjectStage from './ProjectStage.astro';
+import { useTranslations } from '../../i18n';
+import { caseStudyPath, type Project } from '../../data/projects';
+
+interface Props {
+  project: Project;
+  total: number;
+  /** Heading level inside the page outline. */
+  headingLevel?: 'h2' | 'h3';
+  showCta?: boolean;
+}
+
+const { project, total, headingLevel = 'h3', showCta = true } = Astro.props;
+const t = useTranslations();
+const [toneA] = project.palette;
+const Heading = headingLevel;
+---
+
+<article
+  class="pf"
+  aria-labelledby={`project-${project.slug}`}
+  style={`--tone-a:${toneA}`}
+>
+  <ProjectStage project={project} counter={`${project.index} / ${String(total).padStart(2, '0')}`} />
+
+  <div class="pf__info">
+    <div class="pf__intro">
+      <p class="eyebrow pf__name" data-reveal>
+        {project.name}
+        <span class="pf__sep" aria-hidden="true"></span>
+        <span class="pf__role">{project.role}</span>
+      </p>
+      <Heading id={`project-${project.slug}`} class="pf__tagline" data-reveal style="--reveal-i:1">
+        {project.tagline}
+      </Heading>
+      <p class="lead pf__summary" data-reveal style="--reveal-i:2">{project.contribution}</p>
+
+      <div class="pf__stack" data-reveal style="--reveal-i:3">
+        <p class="eyebrow pf__subtitle">{t.work.stackTitle}</p>
+        <ul role="list">
+          {project.stack.map((tech) => <li>{tech.name}</li>)}
+        </ul>
+      </div>
+
+      {
+        showCta && (
+          <div class="pf__cta" data-reveal style="--reveal-i:4">
+            <Button href={caseStudyPath(project)}>{t.work.caseStudyCta}</Button>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="pf__features">
+      <p class="eyebrow pf__subtitle" data-reveal>{t.work.featuresTitle}</p>
+      <ul role="list">
+        {
+          project.highlights.map((feature, i) => (
+            <li data-reveal style={`--reveal-i:${i % 4}`}>
+              <span class="pf__feature-icon">
+                <Icon name={feature.icon} size={18} />
+              </span>
+              {feature.label}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</article>
+
+<style>
+  .pf + :global(.pf) {
+    margin-top: var(--section-y);
+  }
+
+  /* ---- Info ------------------------------------------------------------ */
+  .pf__info {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+
+  .pf__intro {
+    grid-column: 1 / span 6;
+    align-self: start;
+    position: sticky;
+    top: 7rem;
+  }
+
+  .pf__features {
+    grid-column: 8 / -1;
+  }
+
+  .pf__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--ink);
+  }
+
+  .pf__sep {
+    width: 1.5rem;
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  .pf__role {
+    color: var(--ink-muted);
+  }
+
+  .pf__tagline {
+    margin-top: 1rem;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.9rem);
+    font-weight: 560;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .pf__summary {
+    max-width: 32rem;
+    margin-top: 1.25rem;
+  }
+
+  .pf__subtitle {
+    margin-bottom: 1rem;
+  }
+
+  .pf__stack {
+    margin-top: 2.5rem;
+  }
+
+  .pf__stack ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pf__stack li {
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .pf__cta {
+    margin-top: 2.5rem;
+  }
+
+  .pf__features ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pf__features li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 560;
+  }
+
+  .pf__feature-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 12px;
+    color: #191b4c;
+    background: linear-gradient(150deg, #fff, var(--tone-a));
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.9),
+      0 6px 14px -8px rgb(25 27 76 / 0.35);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .pf__features li:hover .pf__feature-icon {
+      transform: translateY(-2px) rotate(-6deg);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .pf__intro,
+    .pf__features {
+      grid-column: 1 / -1;
+    }
+
+    .pf__intro {
+      position: static;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .pf__cta :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

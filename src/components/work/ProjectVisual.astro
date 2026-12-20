@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import RoriVisual from './visuals/RoriVisual.astro';
+import type { Project } from '../../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const web = project.screenshots.find((s) => s.platform === 'web');
+const mobile = project.screenshots.find((s) => s.platform === 'mobile');
+const hasScreens = Boolean(web || mobile);
+---
+
+{
+  hasScreens ? (
+    <div class="shots" data-tilt>
+      {web && (
+        <figure class="shots__frame shots__frame--web" style="--depth:0.5">
+          <div class="shots__bar" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+          <Image src={web.src} alt={web.alt} widths={[640, 960, 1280]} sizes="(max-width: 720px) 90vw, 760px" />
+        </figure>
+      )}
+      {mobile && (
+        <figure class="shots__frame shots__frame--mobile" style="--depth:1.1">
+          <Image src={mobile.src} alt={mobile.alt} widths={[320, 480]} sizes="(max-width: 720px) 36vw, 280px" />
+        </figure>
+      )}
+    </div>
+  ) : project.visual === 'rori' ? (
+    <RoriVisual project={project} />
+  ) : null
+}
+
+<style>
+  .shots {
+    --px: 0;
+    --py: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 16rem;
+  }
+
+  .shots__frame {
+    margin: 0;
+    overflow: hidden;
+    background: #fff;
+    box-shadow:
+      0 40px 90px -40px rgb(40 40 110 / 0.45),
+      0 0 0 1px rgb(255 255 255 / 0.9);
+    transform: translate3d(calc(var(--px) * var(--depth) * 14px), calc(var(--py) * var(--depth) * 10px), 0);
+  }
+
+  .shots__frame--web {
+    width: 72%;
+    border-radius: 18px;
+  }
+
+  .shots__frame--mobile {
+    width: 24%;
+    margin-left: -8%;
+    padding: 6px;
+    border-radius: 30px;
+  }
+
+  .shots__frame--mobile :global(img) {
+    border-radius: 24px;
+  }
+
+  .shots__frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .shots__bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .shots__bar span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(32 35 52 / 0.12);
+  }
+</style>

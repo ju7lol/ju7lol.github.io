@@ -1,0 +1,567 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../../ui/Icon.astro';
+import type { Project } from '../../../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+
+const nav = [
+  { icon: 'home', label: 'Residences' },
+  { icon: 'users', label: 'Members' },
+  { icon: 'shield', label: 'Access' },
+  { icon: 'id', label: 'Credentials' },
+] as const;
+
+/* Decorative QR-like matrix: deterministic so builds are stable. */
+const size = 21;
+let seed = 7;
+const rand = () => {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+};
+const inFinder = (x: number, y: number) =>
+  (x < 7 && y < 7) || (x >= size - 7 && y < 7) || (x < 7 && y >= size - 7);
+const modules: { x: number; y: number }[] = [];
+for (let y = 0; y < size; y++) {
+  for (let x = 0; x < size; x++) {
+    if (!inFinder(x, y) && rand() > 0.52) modules.push({ x, y });
+  }
+}
+const finders = [
+  [0, 0],
+  [size - 7, 0],
+  [0, size - 7],
+];
+const rows = [0, 1, 2, 3, 4];
+---
+
+<div class="rv" data-tilt aria-hidden="true">
+  <!-- Web platform -->
+  <div class="rv__layer" style="--depth:0.5">
+    <div class="rv__window">
+      <div class="rv__window-bar">
+        <span></span><span></span><span></span>
+        <div class="rv__url"></div>
+      </div>
+      <div class="rv__window-body">
+        <aside class="rv__side">
+          {
+            project.logo && (
+              <Image src={project.logo.src} alt="" class="rv__side-logo" width={176} format="png" />
+            )
+          }
+          <ul>
+            {
+              nav.map((item, i) => (
+                <li class:list={{ 'is-active': i === 2 }}>
+                  <Icon name={item.icon} size={14} />
+                  <span>{item.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+        <div class="rv__main">
+          <div class="rv__main-head">
+            <span class="rv__title">Access control</span>
+            <span class="rv__pill"><Icon name="plus" size={10} strokeWidth={2.2} /></span>
+          </div>
+          <div class="rv__rows">
+            {
+              rows.map((i) => (
+                <div class="rv__row" style={`--i:${i}`}>
+                  <span class="rv__avatar" />
+                  <span class="rv__bars">
+                    <span />
+                    <span />
+                  </span>
+                  <span class="rv__chip">
+                    <Icon name={i % 2 ? 'qr' : 'id'} size={11} />
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile credential -->
+  <div class="rv__layer" style="--depth:1.1">
+    <div class="rv__phone">
+      <div class="rv__notch"></div>
+      <div class="rv__screen">
+        <p class="rv__screen-label">Access credential</p>
+        <div class="rv__qr">
+          <svg viewBox={`0 0 ${size} ${size}`} shape-rendering="crispEdges">
+            {finders.map(([fx, fy]) => (
+              <g>
+                <rect x={fx} y={fy} width="7" height="7" rx="1.6" fill="currentColor" />
+                <rect x={fx + 1} y={fy + 1} width="5" height="5" rx="1.1" fill="#fff" />
+                <rect x={fx + 2} y={fy + 2} width="3" height="3" rx="0.8" fill="currentColor" />
+              </g>
+            ))}
+            {modules.map((m) => <rect x={m.x + 0.08} y={m.y + 0.08} width="0.84" height="0.84" rx="0.28" fill="currentColor" />)}
+          </svg>
+          <span class="rv__scan"></span>
+        </div>
+        <p class="rv__screen-label rv__screen-label--sm">PIN</p>
+        <div class="rv__pin">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="rv__cta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating capability chips -->
+  <div class="rv__layer" style="--depth:1.7">
+    <span class="rv__float rv__float--a"><Icon name="qr" size={14} /> QR access</span>
+    <span class="rv__float rv__float--b"><Icon name="shield" size={14} /> PIN access</span>
+    <span class="rv__float rv__float--c"><Icon name="id" size={14} /> Global credentials</span>
+  </div>
+</div>
+
+<style>
+  .rv {
+    --px: 0;
+    --py: 0;
+    --rori: #191b4c;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .rv__layer {
+    position: absolute;
+    inset: 0;
+    transform: translate3d(calc(var(--px) * var(--depth) * 14px), calc(var(--py) * var(--depth) * 10px), 0);
+    will-change: transform;
+  }
+
+  /* ---- Web window ------------------------------------------------------ */
+  .rv__window {
+    position: absolute;
+    left: 3%;
+    top: 12%;
+    width: 68%;
+    height: 78%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    background: linear-gradient(170deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.6));
+    border: 1px solid rgb(255 255 255 / 0.95);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 40px 90px -40px rgb(40 40 110 / 0.45),
+      0 10px 30px -18px rgb(40 40 110 / 0.25);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    overflow: hidden;
+  }
+
+  .rv__window-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2.4% 3%;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rv__window-bar > span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(32 35 52 / 0.12);
+  }
+
+  .rv__url {
+    flex: 0 1 40%;
+    height: 12px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 99px;
+    background: rgb(32 35 52 / 0.06);
+  }
+
+  .rv__window-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    min-height: 0;
+  }
+
+  .rv__side {
+    padding: 8% 7%;
+    border-right: 1px solid var(--line);
+    background: rgb(255 255 255 / 0.35);
+  }
+
+  .rv__side-logo {
+    width: 46%;
+    height: auto;
+    margin-bottom: 14%;
+    mix-blend-mode: multiply;
+  }
+
+  .rv__side ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rv__side li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 10px;
+    font-size: clamp(0.5rem, 0.35rem + 0.45vw, 0.74rem);
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .rv__side li.is-active {
+    color: var(--rori);
+    background: #fff;
+    box-shadow: 0 4px 14px -8px rgb(25 27 76 / 0.45);
+  }
+
+  .rv__main {
+    padding: 5% 6%;
+    min-width: 0;
+  }
+
+  .rv__main-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6%;
+  }
+
+  .rv__title {
+    font-size: clamp(0.62rem, 0.4rem + 0.7vw, 1.05rem);
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    color: var(--rori);
+  }
+
+  .rv__pill {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--rori);
+  }
+
+  .rv__rows {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .rv__row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 0.75);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    box-shadow: 0 6px 16px -12px rgb(40 40 110 / 0.35);
+  }
+
+  .rv__avatar {
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ice), var(--lavender));
+  }
+
+  .rv__row:nth-child(2) .rv__avatar {
+    background: linear-gradient(135deg, var(--mint), var(--sky));
+  }
+
+  .rv__row:nth-child(3) .rv__avatar {
+    background: linear-gradient(135deg, var(--coral), var(--bubblegum));
+  }
+
+  .rv__row:nth-child(4) .rv__avatar {
+    background: linear-gradient(135deg, var(--lime), var(--mint));
+  }
+
+  .rv__row:nth-child(5) .rv__avatar {
+    background: linear-gradient(135deg, var(--sky), var(--lavender));
+  }
+
+  .rv__bars {
+    display: grid;
+    gap: 5px;
+  }
+
+  .rv__bars span {
+    height: 6px;
+    border-radius: 99px;
+    background: rgb(32 35 52 / 0.1);
+  }
+
+  .rv__bars span:first-child {
+    width: calc(70% - var(--i) * 8%);
+    background: rgb(25 27 76 / 0.22);
+  }
+
+  .rv__bars span:last-child {
+    width: 42%;
+  }
+
+  .rv__chip {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 8px;
+    color: var(--rori);
+    background: var(--ice);
+  }
+
+  /* ---- Phone ----------------------------------------------------------- */
+  .rv__phone {
+    position: absolute;
+    right: 5%;
+    top: 4%;
+    width: 27%;
+    aspect-ratio: 9 / 18.5;
+    padding: 2.2%;
+    border-radius: 34px;
+    background: linear-gradient(160deg, #fff, #eef1f7);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255),
+      inset 0 0 0 5px rgb(32 35 52 / 0.04),
+      0 50px 90px -40px rgb(40 40 110 / 0.55),
+      0 14px 30px -18px rgb(40 40 110 / 0.3);
+    animation: phone-float 9s var(--ease-in-out) infinite alternate;
+  }
+
+  .rv__notch {
+    position: absolute;
+    top: 3.6%;
+    left: 50%;
+    width: 28%;
+    height: 3%;
+    border-radius: 99px;
+    background: rgb(32 35 52 / 0.85);
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .rv__screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding: 22% 10% 10%;
+    border-radius: 26px;
+    background:
+      radial-gradient(120% 60% at 50% 0%, rgb(217 232 255 / 0.9), transparent 70%),
+      #fbfcfe;
+  }
+
+  .rv__screen-label {
+    align-self: flex-start;
+    font-size: clamp(0.45rem, 0.3rem + 0.4vw, 0.68rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rori);
+  }
+
+  .rv__screen-label--sm {
+    margin-top: 10%;
+    color: var(--ink-faint);
+  }
+
+  .rv__qr {
+    position: relative;
+    width: 100%;
+    margin-top: 8%;
+    padding: 9%;
+    border-radius: 18px;
+    color: var(--rori);
+    background: #fff;
+    box-shadow: 0 10px 24px -14px rgb(25 27 76 / 0.5);
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .rv__scan {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 8%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--sky), var(--lavender), transparent);
+    box-shadow: 0 0 12px var(--sky);
+    animation: scan 3.6s var(--ease-in-out) infinite alternate;
+  }
+
+  .rv__pin {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6%;
+    width: 100%;
+    margin-top: 4%;
+  }
+
+  .rv__pin span {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    position: relative;
+  }
+
+  .rv__pin span::after {
+    content: '';
+    position: absolute;
+    inset: 38%;
+    border-radius: 50%;
+    background: var(--rori);
+  }
+
+  .rv__cta {
+    width: 100%;
+    height: 9%;
+    margin-top: auto;
+    border-radius: 99px;
+    background: var(--rori);
+    box-shadow: 0 10px 20px -10px rgb(25 27 76 / 0.7);
+  }
+
+  /* ---- Floating chips -------------------------------------------------- */
+  .rv__float {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 99px;
+    font-size: clamp(0.6rem, 0.45rem + 0.4vw, 0.8rem);
+    font-weight: 650;
+    color: var(--rori);
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.5));
+    border: 1px solid rgb(255 255 255 / 0.95);
+    box-shadow: inset 0 1px 0 #fff, 0 14px 30px -16px rgb(40 40 110 / 0.45);
+    -webkit-backdrop-filter: blur(12px) saturate(170%);
+    backdrop-filter: blur(12px) saturate(170%);
+    white-space: nowrap;
+    animation: chip-float 7s var(--ease-in-out) infinite alternate;
+  }
+
+  .rv__float--a {
+    left: 58%;
+    top: 70%;
+  }
+
+  .rv__float--b {
+    right: 30%;
+    top: 4%;
+    animation-delay: -2.5s;
+  }
+
+  .rv__float--c {
+    left: 0;
+    bottom: 2%;
+    animation-delay: -4.5s;
+  }
+
+  @keyframes phone-float {
+    to {
+      translate: 0 -12px;
+    }
+  }
+
+  @keyframes chip-float {
+    to {
+      translate: 0 -8px;
+    }
+  }
+
+  @keyframes scan {
+    to {
+      transform: translate3d(0, 84cqw, 0);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .rv {
+      aspect-ratio: 4 / 4.2;
+    }
+
+    .rv__window {
+      left: 0;
+      top: 6%;
+      width: 82%;
+      height: 58%;
+      border-radius: 16px;
+    }
+
+    .rv__row:nth-child(n + 4) {
+      display: none;
+    }
+
+    .rv__window-body {
+      grid-template-columns: 1fr;
+    }
+
+    .rv__side {
+      display: none;
+    }
+
+    .rv__row {
+      padding: 0.4rem 0.5rem;
+      gap: 0.5rem;
+    }
+
+    .rv__avatar,
+    .rv__chip,
+    .rv__pill {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .rv__phone {
+      top: 30%;
+      right: 0;
+      width: 40%;
+      border-radius: 26px;
+    }
+
+    .rv__screen {
+      border-radius: 20px;
+    }
+
+    .rv__float--b {
+      display: none;
+    }
+
+    .rv__float--a {
+      left: 2%;
+      top: 70%;
+    }
+
+    .rv__float--c {
+      left: 2%;
+      bottom: 2%;
+    }
+  }
+</style>

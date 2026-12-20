@@ -1,0 +1,444 @@
+---
+import SectionLabel from '../ui/SectionLabel.astro';
+import Icon from '../ui/Icon.astro';
+import { useTranslations } from '../../i18n';
+import { activeChannels, pendingChannels, primaryContact } from '../../data/site';
+
+const t = useTranslations();
+const isDev = import.meta.env.DEV;
+const ctaIsExternal = primaryContact ? primaryContact.id !== 'email' : false;
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title" data-anim-scope>
+  <div class="contact__horizon" aria-hidden="true">
+    <span class="contact__sun"></span>
+  </div>
+  <div class="contact__orb contact__orb--a" data-parallax="0.15" aria-hidden="true"></div>
+  <div class="contact__orb contact__orb--b" data-parallax="-0.1" aria-hidden="true"></div>
+
+  <div class="container contact__inner">
+    <div data-reveal>
+      <SectionLabel index="05" label={t.contact.label} />
+    </div>
+
+    <h2 id="contact-title" class="contact__title" data-reveal style="--reveal-i:1">
+      {t.contact.headline.before}
+      <em class="serif aurora-text">{t.contact.headline.accent}</em>
+    </h2>
+
+    <p class="lead contact__lead" data-reveal style="--reveal-i:2">{t.contact.supporting}</p>
+
+    <div class="contact__cta-wrap" data-reveal="scale" style="--reveal-i:3">
+      {
+        primaryContact ? (
+          <a
+            href={primaryContact.href}
+            class="liquid-cta"
+            data-magnetic
+            target={ctaIsExternal ? '_blank' : undefined}
+            rel={ctaIsExternal ? 'noopener noreferrer' : undefined}
+          >
+            <span class="liquid-cta__blobs" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span class="liquid-cta__label">{t.contact.cta}</span>
+            <span class="liquid-cta__icon" aria-hidden="true">
+              <Icon name={primaryContact.id === 'email' ? 'email' : 'arrow'} size={20} strokeWidth={2} />
+            </span>
+          </a>
+        ) : (
+          <p class="liquid-cta liquid-cta--pending" aria-disabled="true">
+            <span class="liquid-cta__blobs" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span class="liquid-cta__label">{t.contact.pendingCta}</span>
+            <span class="liquid-cta__icon" aria-hidden="true">
+              <Icon name="email" size={20} strokeWidth={2} />
+            </span>
+          </p>
+        )
+      }
+      {primaryContact?.id === 'email' && <p class="contact__address">{primaryContact.display}</p>}
+    </div>
+
+    {
+      (activeChannels.length > 0 || isDev) && (
+        <div class="contact__channels" data-reveal style="--reveal-i:4">
+          <p class="eyebrow">{t.contact.channelsTitle}</p>
+          <ul role="list">
+            {activeChannels.map((channel) => {
+              const external = channel.id !== 'email';
+              return (
+                <li>
+                  <a
+                    href={channel.href}
+                    class="channel glass"
+                    data-sheen
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer me' : undefined}
+                  >
+                    <span class="channel__icon">
+                      <Icon name={channel.id} size={18} />
+                    </span>
+                    <span class="channel__text">
+                      <span class="channel__label">{channel.label}</span>
+                      <span class="channel__value">{channel.display}</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+            {isDev &&
+              pendingChannels.map((channel) => (
+                <li>
+                  <span class="channel channel--pending">
+                    <span class="channel__icon">
+                      <Icon name={channel.id} size={18} />
+                    </span>
+                    <span class="channel__text">
+                      <span class="channel__label">{channel.label}</span>
+                      <span class="channel__value">Placeholder</span>
+                    </span>
+                  </span>
+                </li>
+              ))}
+          </ul>
+          {isDev && pendingChannels.length > 0 && <p class="contact__hint">{t.contact.pendingHint}</p>}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: clip;
+    padding-bottom: clamp(7rem, 5rem + 8vw, 12rem);
+  }
+
+  .contact__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact__title {
+    margin-top: 2rem;
+    font-size: var(--text-display);
+    font-weight: 560;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  .contact__title em {
+    display: inline-block;
+    font-size: 1.06em;
+  }
+
+  .contact__lead {
+    margin-top: 1.5rem;
+    font-size: var(--text-lg);
+  }
+
+  .contact__cta-wrap {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  }
+
+  /* ---- Liquid glass CTA ----------------------------------------------- */
+  .liquid-cta {
+    --tx: 0px;
+    --ty: 0px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: 5rem;
+    padding: 0 0.6rem 0 2.25rem;
+    border-radius: var(--radius-pill);
+    isolation: isolate;
+    overflow: hidden;
+    font-size: var(--text-lg);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    background: rgb(255 255 255 / 0.35);
+    box-shadow:
+      inset 0 2px 1px rgb(255 255 255),
+      inset 0 -2px 6px rgb(255 255 255 / 0.6),
+      inset 0 0 0 1px rgb(255 255 255 / 0.9),
+      0 24px 60px -20px rgb(120 100 220 / 0.55),
+      0 8px 20px -10px rgb(255 143 199 / 0.4);
+    transform: translate3d(var(--tx), var(--ty), 0);
+    transition:
+      transform 600ms var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  .liquid-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.15) 60%, rgb(255 255 255 / 0.4));
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    backdrop-filter: blur(14px) saturate(180%);
+  }
+
+  .liquid-cta__blobs {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .liquid-cta__blobs span {
+    position: absolute;
+    width: 50%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    top: -40%;
+  }
+
+  .liquid-cta__blobs span:nth-child(1) {
+    left: -10%;
+    background: radial-gradient(closest-side, var(--sky), transparent);
+    animation: blob-swim 6s var(--ease-in-out) infinite alternate;
+  }
+
+  .liquid-cta__blobs span:nth-child(2) {
+    left: 30%;
+    background: radial-gradient(closest-side, var(--lavender), transparent);
+    animation: blob-swim 7s var(--ease-in-out) -2s infinite alternate-reverse;
+  }
+
+  .liquid-cta__blobs span:nth-child(3) {
+    left: 65%;
+    background: radial-gradient(closest-side, var(--bubblegum), transparent);
+    animation: blob-swim 8s var(--ease-in-out) -4s infinite alternate;
+  }
+
+  .liquid-cta__icon {
+    display: grid;
+    place-items: center;
+    width: 3.8rem;
+    height: 3.8rem;
+    border-radius: 50%;
+    color: var(--white);
+    background: var(--ink);
+    box-shadow: 0 8px 20px -8px rgb(32 35 52 / 0.6);
+    transition: transform 600ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .liquid-cta:hover {
+      box-shadow:
+        inset 0 2px 1px rgb(255 255 255),
+        inset 0 -2px 6px rgb(255 255 255 / 0.6),
+        inset 0 0 0 1px rgb(255 255 255 / 0.9),
+        0 30px 80px -20px rgb(120 100 220 / 0.7),
+        0 10px 30px -10px rgb(255 143 199 / 0.55);
+    }
+
+    .liquid-cta:hover .liquid-cta__icon {
+      transform: rotate(-45deg) scale(1.05);
+    }
+  }
+
+  .liquid-cta--pending {
+    cursor: default;
+    color: var(--ink-muted);
+  }
+
+  .liquid-cta--pending .liquid-cta__icon {
+    background: rgb(32 35 52 / 0.35);
+    box-shadow: none;
+  }
+
+  .contact__cta-wrap {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+  }
+
+  .contact__address {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-muted);
+    user-select: all;
+  }
+
+  @keyframes blob-swim {
+    to {
+      transform: translate3d(30%, 40%, 0) scale(1.2);
+    }
+  }
+
+  /* ---- Channels -------------------------------------------------------- */
+  .contact__channels {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+
+  .contact__channels ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem 1.25rem 0.6rem 0.6rem;
+    border-radius: var(--radius-pill);
+    text-align: left;
+    box-shadow: var(--glass-highlight), var(--shadow-sm);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  a.channel:hover {
+    transform: translateY(-3px);
+  }
+
+  .channel--pending {
+    border: 1px dashed var(--line-strong);
+    box-shadow: none;
+    opacity: 0.6;
+  }
+
+  .channel__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: linear-gradient(150deg, #fff, var(--ice));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.9);
+  }
+
+  .channel__text {
+    display: grid;
+    line-height: 1.25;
+  }
+
+  .channel__label {
+    font-size: var(--text-xs);
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .channel__value {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .contact__hint {
+    font-size: var(--text-xs);
+    color: var(--ink-faint);
+  }
+
+  /* ---- Horizon & orbs -------------------------------------------------- */
+  .contact__horizon {
+    position: absolute;
+    inset: auto -20% -10%;
+    height: 70%;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
+    mask-image: linear-gradient(to top, #000 35%, transparent);
+  }
+
+  .contact__sun {
+    position: absolute;
+    left: 50%;
+    bottom: -60%;
+    width: 110%;
+    aspect-ratio: 2.2 / 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(50% 50% at 50% 50%, rgb(255 255 255 / 0.9), transparent 70%),
+      conic-gradient(from 90deg at 50% 50%, var(--mint), var(--sky), var(--lavender), var(--bubblegum), var(--coral), var(--lime), var(--mint));
+    opacity: 0.55;
+    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
+    mask-image: radial-gradient(closest-side, #000 45%, transparent);
+    transform: translateX(-50%);
+    animation: sun-turn 40s linear infinite;
+  }
+
+  .contact__orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.95) 0 10%, transparent 34%),
+      var(--orb);
+    box-shadow:
+      inset -10px -14px 30px rgb(90 80 180 / 0.2),
+      0 30px 60px -20px rgb(182 160 255 / 0.55);
+  }
+
+  .contact__orb--a {
+    --orb: linear-gradient(140deg, var(--ice), var(--lavender), var(--bubblegum));
+    width: clamp(5rem, 3rem + 6vw, 9rem);
+    aspect-ratio: 1;
+    top: 8%;
+    left: 5%;
+  }
+
+  .contact__orb--b {
+    --orb: linear-gradient(140deg, var(--lime), var(--mint), var(--sky));
+    width: clamp(3rem, 2rem + 3vw, 5rem);
+    aspect-ratio: 1;
+    top: 42%;
+    right: 10%;
+  }
+
+  @keyframes sun-turn {
+    to {
+      transform: translateX(-50%) rotate(360deg);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .contact__title {
+      font-size: clamp(2.8rem, 1.6rem + 7vw, 4rem);
+    }
+
+    .liquid-cta {
+      height: 4.25rem;
+      padding-left: 1.75rem;
+      font-size: var(--text-md);
+    }
+
+    .liquid-cta__icon {
+      width: 3.1rem;
+      height: 3.1rem;
+    }
+
+    .contact__orb--a {
+      top: 6%;
+      left: -1.5rem;
+    }
+
+    .contact__orb--b {
+      top: auto;
+      bottom: 18%;
+      right: -0.5rem;
+    }
+  }
+</style>

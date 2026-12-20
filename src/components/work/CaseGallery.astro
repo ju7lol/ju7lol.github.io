@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import MediaBadge from './MediaBadge.astro';
+import type { MediaPlatform, Project } from '../../data/projects';
+import { useTranslations } from '../../i18n';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const t = useTranslations();
+const isDev = import.meta.env.DEV;
+
+const groups = (['web', 'mobile'] as MediaPlatform[])
+  .map((platform) => ({
+    platform,
+    title: platform === 'web' ? t.caseStudy.web : t.caseStudy.mobile,
+    shots: project.screenshots.filter((s) => s.platform === platform),
+    // Only show slots for platforms that still lack real captures.
+    slots: isDev ? project.mediaSlots.filter((s) => s.platform === platform) : [],
+  }))
+  .filter((g) => g.shots.length > 0 || g.slots.length > 0);
+---
+
+{
+  groups.length > 0 && (
+    <div class="gallery">
+      {groups.map((group) => (
+        <div class:list={['gallery__group', `gallery__group--${group.platform}`]}>
+          <p class="eyebrow gallery__title" data-reveal>
+            <Icon name={group.platform === 'web' ? 'web' : 'mobile'} size={16} />
+            {group.title}
+          </p>
+          <div class="gallery__grid">
+            {group.shots.map((shot, i) => (
+              <figure class="frame" data-reveal="scale" style={`--reveal-i:${i}`}>
+                {group.platform === 'web' && (
+                  <div class="frame__bar" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                )}
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  widths={group.platform === 'web' ? [640, 960, 1440] : [320, 480, 640]}
+                  sizes={group.platform === 'web' ? '(max-width: 720px) 92vw, 1100px' : '(max-width: 720px) 44vw, 320px'}
+                  loading="lazy"
+                />
+                <figcaption>
+                  <MediaBadge kind="screenshot" />
+                  {shot.caption && <span>{shot.caption}</span>}
+                </figcaption>
+              </figure>
+            ))}
+            {group.shots.length === 0 &&
+              group.slots.map((slot, i) => (
+                <figure class="frame frame--slot" data-reveal="scale" style={`--reveal-i:${i}`}>
+                  {group.platform === 'web' && (
+                    <div class="frame__bar" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  )}
+                  <div class="frame__slot">
+                    <Icon name="plus" size={22} />
+                    <strong>{slot.label}</strong>
+                    <code>{slot.file}</code>
+                  </div>
+                  <figcaption>
+                    <MediaBadge kind="pending" />
+                  </figcaption>
+                </figure>
+              ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .gallery {
+    display: grid;
+    gap: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+
+  .gallery__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+
+  .gallery__grid {
+    display: grid;
+    gap: clamp(1rem, 0.5rem + 2vw, 2rem);
+  }
+
+  .gallery__group--web .gallery__grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  }
+
+  .gallery__group--mobile .gallery__grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(44%, 15rem), 1fr));
+  }
+
+  .frame {
+    position: relative;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.9),
+      var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .gallery__group--mobile .frame {
+    border-radius: 34px;
+    padding: 8px;
+  }
+
+  .gallery__group--mobile .frame :global(img) {
+    border-radius: 26px;
+  }
+
+  .frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .frame__bar {
+    display: flex;
+    gap: 6px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .frame__bar span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgb(32 35 52 / 0.12);
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem 1rem;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .frame--slot {
+    background: rgb(255 255 255 / 0.5);
+    box-shadow: none;
+    border: 1.5px dashed var(--line-strong);
+  }
+
+  .frame__slot {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.5rem;
+    min-height: 14rem;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--ink-muted);
+    background:
+      radial-gradient(60% 60% at 30% 30%, rgb(217 232 255 / 0.7), transparent),
+      radial-gradient(50% 50% at 75% 70%, rgb(182 160 255 / 0.25), transparent);
+  }
+
+  .gallery__group--mobile .frame__slot {
+    aspect-ratio: 9 / 18;
+    min-height: 0;
+    border-radius: 26px;
+  }
+
+  .frame__slot strong {
+    font-size: var(--text-sm);
+    color: var(--ink);
+  }
+
+  .frame__slot code {
+    font-size: 0.7rem;
+    word-break: break-all;
+  }
+</style>

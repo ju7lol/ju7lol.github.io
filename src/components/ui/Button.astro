@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'glass';
+  icon?: IconName;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { href, variant = 'primary', icon = 'arrow', class: className, ...rest } = Astro.props;
+const isExternal = /^https?:\/\//.test(href);
+---
+
+<a
+  href={href}
+  class:list={['btn', `btn--${variant}`, className]}
+  data-sheen={variant === 'glass' ? '' : undefined}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+  {...rest}
+>
+  <span><slot /></span>
+  <span class="btn__icon"><Icon name={icon} strokeWidth={2} /></span>
+</a>

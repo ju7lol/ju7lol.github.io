@@ -1,0 +1,195 @@
+---
+import SectionLabel from '../ui/SectionLabel.astro';
+import { useTranslations } from '../../i18n';
+
+const t = useTranslations();
+
+const words = t.about.statement.flatMap((segment) =>
+  segment.text.split(' ').map((word) => ({ word, accent: 'accent' in segment && segment.accent === true })),
+);
+const plainStatement = t.about.statement.map((s) => s.text).join(' ');
+const focusTones = ['var(--sky), var(--lavender)', 'var(--mint), var(--lime)', 'var(--bubblegum), var(--coral)'];
+---
+
+<section class="section about" id="about" aria-labelledby="about-title" data-anim-scope>
+  <div class="about__blob" data-parallax="0.12" aria-hidden="true"><span></span></div>
+
+  <div class="container about__grid">
+    <div class="about__aside" data-reveal>
+      <SectionLabel index="02" label={t.about.label} />
+    </div>
+
+    <div class="about__body">
+      <h2 id="about-title" class="sr-only">{t.about.label}</h2>
+      <p class="about__statement" data-word-reveal>
+        <span class="sr-only">{plainStatement}</span>
+        {
+          words.map(({ word, accent }) => (
+            <span class:list={['about__word', { 'serif about__word--accent': accent }]} aria-hidden="true">
+              {word}{' '}
+            </span>
+          ))
+        }
+      </p>
+
+      <ul class="about__focus" role="list">
+        {
+          t.about.focus.map((item, i) => (
+            <li class="about__focus-item" data-reveal style={`--reveal-i:${i}; --tone:${focusTones[i]}`}>
+              <span class="about__focus-orb" aria-hidden="true" />
+              <h3 class="about__focus-title">{item.title}</h3>
+              <p class="about__focus-text">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    overflow: clip;
+  }
+
+  .about__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .about__aside {
+    grid-column: 1 / span 3;
+  }
+
+  .about__body {
+    grid-column: 4 / -1;
+  }
+
+  .about__statement {
+    font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.4rem);
+    font-weight: 520;
+    line-height: 1.16;
+    letter-spacing: -0.035em;
+    text-wrap: pretty;
+  }
+
+  .about__word {
+    --p: 1;
+    opacity: calc(0.16 + var(--p) * 0.84);
+    transition: opacity 400ms var(--ease-soft);
+  }
+
+  :global(.js) .about__word {
+    --p: 0;
+  }
+
+  .about__word--accent {
+    font-size: 1.1em;
+    letter-spacing: -0.01em;
+    background: var(--aurora-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .about__focus {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin: clamp(3.5rem, 2rem + 5vw, 6rem) 0 0;
+    padding: 0;
+  }
+
+  .about__focus-item {
+    position: relative;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .about__focus-orb {
+    position: absolute;
+    top: -0.45rem;
+    left: 0;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff 0 18%, transparent 45%), linear-gradient(135deg, var(--tone));
+    box-shadow: 0 0 0 5px var(--bg), 0 4px 14px -2px rgb(182 160 255 / 0.6);
+  }
+
+  .about__focus-title {
+    font-size: var(--text-lg);
+    font-weight: 620;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .about__focus-text {
+    margin-top: 0.4rem;
+    color: var(--ink-muted);
+  }
+
+  /* Glossy 3D blob floating at the edge of the section. */
+  .about__blob {
+    position: absolute;
+    top: 8%;
+    right: -6rem;
+    width: clamp(12rem, 8rem + 14vw, 22rem);
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+
+  .about__blob span {
+    position: absolute;
+    inset: 0;
+    border-radius: 42% 58% 63% 37% / 45% 38% 62% 55%;
+    background:
+      radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.95) 0 6%, transparent 30%),
+      radial-gradient(circle at 70% 75%, rgb(255 173 130 / 0.7), transparent 55%),
+      linear-gradient(140deg, var(--ice), var(--lavender) 45%, var(--bubblegum));
+    box-shadow:
+      inset -18px -24px 50px rgb(120 90 200 / 0.25),
+      inset 14px 16px 40px rgb(255 255 255 / 0.7),
+      0 40px 80px -30px rgb(182 160 255 / 0.6);
+    opacity: 0.75;
+    animation: morph 18s var(--ease-in-out) infinite alternate;
+  }
+
+  @keyframes morph {
+    50% {
+      border-radius: 58% 42% 40% 60% / 55% 60% 40% 45%;
+      transform: rotate(14deg) scale(1.04);
+    }
+    to {
+      border-radius: 45% 55% 52% 48% / 38% 50% 50% 62%;
+      transform: rotate(-8deg);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .about__aside,
+    .about__body {
+      grid-column: 1 / -1;
+    }
+
+    .about__grid {
+      gap: var(--space-5);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .about__focus {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    .about__blob {
+      top: 2%;
+      right: -5rem;
+      opacity: 0.6;
+    }
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+import Icon from '../ui/Icon.astro';
+import { useTranslations } from '../../i18n';
+import { displayName, activeChannels } from '../../data/site';
+
+const t = useTranslations();
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__meta">
+      <span class="footer__mark" aria-hidden="true"></span>
+      © {year} {displayName} — {t.footer.rights}
+    </p>
+
+    {
+      activeChannels.length > 0 && (
+        <ul class="footer__links" role="list">
+          {activeChannels.map((c) => (
+            <li>
+              <a
+                href={c.href}
+                target={c.id === 'email' ? undefined : '_blank'}
+                rel={c.id === 'email' ? undefined : 'noopener noreferrer me'}
+              >
+                {c.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <a href="#top" class="footer__top">
+      {t.footer.backToTop}
+      <span class="footer__top-icon"><Icon name="arrow-down" size={14} strokeWidth={2} /></span>
+    </a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .footer__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .footer__mark {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--aurora-full);
+  }
+
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 0 auto 0 0;
+    padding: 0;
+  }
+
+  .footer__links a {
+    font-weight: 600;
+    color: var(--ink);
+    background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 1px no-repeat;
+    transition: background-size var(--dur-base) var(--ease-out);
+  }
+
+  .footer__links a:hover {
+    background-size: 100% 1px;
+  }
+
+  .footer__top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .footer__top-icon {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    transform: rotate(180deg);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .footer__top:hover .footer__top-icon {
+      transform: rotate(180deg) translateY(3px);
+    }
+  }
+</style>
