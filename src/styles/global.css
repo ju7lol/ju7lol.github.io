@@ -14,13 +14,6 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 6rem;
-  scroll-snap-type: y proximity;
-}
-
-/* Snap points sit on the content, not on the section padding, so a block lands fully in view. */
-[data-snap] {
-  scroll-snap-align: start;
-  scroll-margin-top: 1.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
