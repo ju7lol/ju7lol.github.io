@@ -18,7 +18,6 @@ const contactHref = `${anchorBase}#contact`;
 <header class="header" data-header>
   <nav class="header__bar glass" aria-label="Primary">
     <a href={homeHref} class="header__brand" aria-label={`${brand} — ${t.nav.home}`}>
-      <span class="header__mark" aria-hidden="true"></span>
       <span class="header__brand-text">{brand}</span>
     </a>
 
@@ -128,44 +127,6 @@ const contactHref = `${anchorBase}#contact`;
     font-weight: 700;
     font-size: var(--text-sm);
     letter-spacing: -0.01em;
-  }
-
-  .header__mark {
-    position: relative;
-    width: 1.6rem;
-    height: 1.6rem;
-    flex: none;
-    border-radius: 50%;
-    overflow: hidden;
-    box-shadow: 0 4px 12px -3px var(--shadow-deep);
-  }
-
-  .header__mark::before,
-  .header__mark::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-  }
-
-  .header__mark::before {
-    background:
-      var(--pearl),
-      conic-gradient(from 200deg, #f4f5f7, #b9bec7, #ffffff, #8f95a1, #e7e9ed, #f4f5f7);
-    animation: mark-spin 14s linear infinite;
-  }
-
-  .header__mark::after {
-    background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.95) 0 14%, transparent 34%);
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.6),
-      inset -2px -3px 6px rgb(40 44 56 / 0.25);
-  }
-
-  @keyframes mark-spin {
-    to {
-      transform: rotate(360deg);
-    }
   }
 
   .header__links {

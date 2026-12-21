@@ -12,8 +12,6 @@ const focusTones = ['var(--sky), var(--lavender)', 'var(--mint), var(--lime)', '
 ---
 
 <section class="section about" id="about" aria-labelledby="about-title" data-anim-scope>
-  <div class="about__blob" data-parallax="0.12" aria-hidden="true"><span></span></div>
-
   <div class="container about__grid">
     <div class="about__aside" data-reveal>
       <SectionLabel index="02" label={t.about.label} />
@@ -132,43 +130,6 @@ const focusTones = ['var(--sky), var(--lavender)', 'var(--mint), var(--lime)', '
     color: var(--ink-muted);
   }
 
-  /* Glossy 3D blob floating at the edge of the section. */
-  .about__blob {
-    position: absolute;
-    top: 8%;
-    right: -6rem;
-    width: clamp(12rem, 8rem + 14vw, 22rem);
-    aspect-ratio: 1;
-    pointer-events: none;
-  }
-
-  .about__blob span {
-    position: absolute;
-    inset: 0;
-    border-radius: 42% 58% 63% 37% / 45% 38% 62% 55%;
-    background:
-      radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.95) 0 6%, transparent 30%),
-      var(--pearl),
-      linear-gradient(140deg, #f7f8fa, #c2c7cf 40%, #ffffff 62%, #9aa0ab);
-    box-shadow:
-      inset -18px -24px 50px rgb(40 44 56 / 0.25),
-      inset 14px 16px 40px rgb(255 255 255 / 0.7),
-      0 40px 80px -30px var(--shadow-deep);
-    opacity: 0.75;
-    animation: morph 18s var(--ease-in-out) infinite alternate;
-  }
-
-  @keyframes morph {
-    50% {
-      border-radius: 58% 42% 40% 60% / 55% 60% 40% 45%;
-      transform: rotate(14deg) scale(1.04);
-    }
-    to {
-      border-radius: 45% 55% 52% 48% / 38% 50% 50% 62%;
-      transform: rotate(-8deg);
-    }
-  }
-
   @media (max-width: 960px) {
     .about__aside,
     .about__body {
@@ -184,12 +145,6 @@ const focusTones = ['var(--sky), var(--lavender)', 'var(--mint), var(--lime)', '
     .about__focus {
       grid-template-columns: 1fr;
       gap: var(--space-5);
-    }
-
-    .about__blob {
-      top: 2%;
-      right: -5rem;
-      opacity: 0.6;
     }
   }
 </style>

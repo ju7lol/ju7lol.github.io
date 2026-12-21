@@ -44,13 +44,6 @@ const tiles = [
     </div>
   </div>
 
-  <div class="hv__layer" style="--depth:1.4">
-    <div class="hv__orb-wrap">
-      <div class="hv__ring"></div>
-      <div class="hv__orb"></div>
-    </div>
-  </div>
-
   <div class="hv__layer" style="--depth:2">
     <div class="hv__lens">
       <Icon name="plus" size={28} strokeWidth={1.25} />
@@ -250,58 +243,6 @@ const tiles = [
     animation: progress 7s var(--ease-in-out) infinite;
   }
 
-  /* ---- Orb + orbit ----------------------------------------------------- */
-  .hv__orb-wrap {
-    position: absolute;
-    top: 8%;
-    right: 14%;
-    width: 24%;
-    aspect-ratio: 1;
-    animation: orb-float 8s var(--ease-in-out) infinite alternate;
-  }
-
-  .hv__orb {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    overflow: hidden;
-    box-shadow: 0 24px 50px -16px var(--shadow-deep);
-  }
-
-  .hv__orb::before,
-  .hv__orb::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-  }
-
-  .hv__orb::before {
-    background:
-      var(--pearl),
-      conic-gradient(from 210deg at 50% 50%, #f6f7f9, #b8bdc6, #ffffff, #8c929e, #dfe2e7, #f6f7f9);
-    animation: orb-spin 18s linear infinite;
-  }
-
-  .hv__orb::after {
-    background:
-      radial-gradient(circle at 30% 26%, rgb(255 255 255 / 0.95) 0 8%, rgb(255 255 255 / 0) 26%),
-      radial-gradient(circle at 70% 80%, rgb(255 255 255 / 0.55), transparent 40%);
-    box-shadow:
-      inset -10px -14px 30px rgb(40 44 56 / 0.3),
-      inset 8px 10px 24px rgb(255 255 255 / 0.6);
-  }
-
-  .hv__ring {
-    position: absolute;
-    inset: -28% -42%;
-    border-radius: 50%;
-    border: 1.5px solid light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.3));
-    box-shadow: 0 0 18px var(--hi-soft), inset 0 0 12px var(--hi-soft);
-    transform: rotateX(70deg) rotateZ(-18deg);
-    animation: ring-spin 16s linear infinite;
-  }
-
   /* ---- Liquid glass lens ---------------------------------------------- */
   .hv__lens {
     position: absolute;
@@ -344,24 +285,6 @@ const tiles = [
   @keyframes card-float {
     to {
       translate: 0 -10px;
-    }
-  }
-
-  @keyframes orb-float {
-    to {
-      translate: -6px 16px;
-    }
-  }
-
-  @keyframes orb-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes ring-spin {
-    to {
-      transform: rotateX(70deg) rotateZ(342deg);
     }
   }
 

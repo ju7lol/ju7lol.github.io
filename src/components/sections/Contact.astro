@@ -13,8 +13,6 @@ const ctaIsExternal = primaryContact ? primaryContact.id !== 'email' : false;
   <div class="contact__horizon" aria-hidden="true">
     <span class="contact__sun"></span>
   </div>
-  <div class="contact__orb contact__orb--a" data-parallax="0.15" aria-hidden="true"></div>
-  <div class="contact__orb contact__orb--b" data-parallax="-0.1" aria-hidden="true"></div>
 
   <div class="container contact__inner">
     <div data-reveal>
@@ -353,66 +351,22 @@ const ctaIsExternal = primaryContact ? primaryContact.id !== 'email' : false;
     color: var(--ink-faint);
   }
 
-  /* ---- Horizon & orbs -------------------------------------------------- */
+  /* ---- Horizon glow ---------------------------------------------------- */
   .contact__horizon {
     position: absolute;
-    inset: auto -20% -10%;
-    height: 70%;
+    inset: auto 0 0;
+    height: 75%;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
-    mask-image: linear-gradient(to top, #000 35%, transparent);
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 35%, #000 55%, transparent);
+    mask-image: linear-gradient(to top, transparent, #000 35%, #000 55%, transparent);
   }
 
   .contact__sun {
     position: absolute;
-    left: 50%;
-    bottom: -60%;
-    width: 110%;
-    aspect-ratio: 2.2 / 1;
-    border-radius: 50%;
+    inset: 0;
     background:
-      radial-gradient(50% 50% at 50% 50%, var(--hi-strong), transparent 70%),
-      var(--pearl),
-      conic-gradient(from 90deg at 50% 50%, var(--silver-2), var(--silver-4), var(--silver-1), var(--silver-3), var(--silver-2));
-    opacity: 0.6;
-    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
-    mask-image: radial-gradient(closest-side, #000 45%, transparent);
-    transform: translateX(-50%);
-    animation: sun-turn 40s linear infinite;
-  }
-
-  .contact__orb {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    background:
-      radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.95) 0 10%, transparent 34%),
-      var(--orb);
-    box-shadow:
-      inset -10px -14px 30px rgb(40 44 56 / 0.25),
-      0 30px 60px -20px var(--shadow-deep);
-  }
-
-  .contact__orb--a {
-    --orb: var(--pearl), linear-gradient(140deg, #f7f8fa, #bfc4cc 50%, #8f95a1);
-    width: clamp(5rem, 3rem + 6vw, 9rem);
-    aspect-ratio: 1;
-    top: 8%;
-    left: 5%;
-  }
-
-  .contact__orb--b {
-    --orb: linear-gradient(140deg, #ffffff, #cfd3da 50%, #9aa0ab);
-    width: clamp(3rem, 2rem + 3vw, 5rem);
-    aspect-ratio: 1;
-    top: 42%;
-    right: 10%;
-  }
-
-  @keyframes sun-turn {
-    to {
-      transform: translateX(-50%) rotate(360deg);
-    }
+      radial-gradient(45% 60% at 50% 70%, var(--hi-strong), transparent 70%),
+      radial-gradient(70% 80% at 50% 75%, light-dark(rgb(196 201 211 / 0.45), rgb(120 126 138 / 0.18)), transparent 70%);
   }
 
   @media (max-width: 720px) {
@@ -429,17 +383,6 @@ const ctaIsExternal = primaryContact ? primaryContact.id !== 'email' : false;
     .liquid-cta__icon {
       width: 3.1rem;
       height: 3.1rem;
-    }
-
-    .contact__orb--a {
-      top: 6%;
-      left: -1.5rem;
-    }
-
-    .contact__orb--b {
-      top: auto;
-      bottom: 18%;
-      right: -0.5rem;
     }
   }
 </style>
