@@ -1,17 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#65C9ED"/>
-      <stop offset=".35" stop-color="#B6A0FF"/>
-      <stop offset=".7" stop-color="#FF8FC7"/>
-      <stop offset="1" stop-color="#FFAD82"/>
-    </linearGradient>
-    <radialGradient id="h" cx=".32" cy=".28" r=".32">
-      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <circle cx="32" cy="32" r="28" fill="url(#a)"/>
-  <circle cx="32" cy="32" r="28" fill="url(#h)"/>
-  <circle cx="32" cy="32" r="27.25" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+  <style>
+    .tile { fill: #f4f5f7; stroke: #d5d8de; }
+    .mark { stroke: #16181d; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #16181d; stroke: #2c3038; }
+      .mark { stroke: #eef0f3; }
+    }
+  </style>
+  <rect class="tile" x="2" y="2" width="60" height="60" rx="16" stroke-width="1.5"/>
+  <path class="mark" d="M27.5 18h14v18.5a9.5 9.5 0 0 1-19 0" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

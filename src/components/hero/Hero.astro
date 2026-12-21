@@ -319,15 +319,27 @@ const marquee = [...t.hero.disciplines, ...t.hero.disciplines];
     }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 720px) {
     .hero {
-      padding-top: 4.75rem;
-      padding-bottom: 1.25rem;
+      padding-top: 6.5rem;
     }
 
     .hero__visual {
-      width: 86%;
-      margin: 0 auto -14%;
+      display: none;
+    }
+
+    .hero__grid {
+      align-items: center;
+    }
+
+    .hero__copy {
+      grid-row: 1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding-bottom: 1.25rem;
     }
 
     .hero__title {
