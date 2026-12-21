@@ -3,6 +3,7 @@ export type IconName =
   | 'arrow-down'
   | 'plus'
   | 'face'
+  | 'globe'
   | 'payroll'
   | 'sun'
   | 'moon'

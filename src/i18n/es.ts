@@ -118,6 +118,12 @@ export const es = {
         text: 'Experiencias interactivas y con movimiento, donde se unen el diseño visual y la tecnología.',
         tags: ['Movimiento', 'Interacción', 'Detalle visual'],
       },
+      {
+        id: 'hosting',
+        title: 'Hosting y dominio',
+        text: 'Incluyo el hosting y me encargo de obtener tu dominio, para que tu proyecto quede publicado y listo en línea.',
+        tags: ['Hosting', 'Dominio', 'Publicación'],
+      },
     ],
   },
   contact: {
