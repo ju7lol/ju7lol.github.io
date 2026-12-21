@@ -156,5 +156,6 @@
 @media (max-width: 720px) {
   :root {
     --glass-blur: 16px;
+    --section-y: 4.5rem;
   }
 }

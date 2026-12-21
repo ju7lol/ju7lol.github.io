@@ -354,6 +354,16 @@ const contactHref = `${anchorBase}#contact`;
     .header__bar {
       height: 3.5rem;
     }
+
+    /* Small screens scroll busy content right under the bar; keep it legible. */
+    :global(.is-scrolled) .header__bar,
+    .header:has(.menu:not([hidden])) .header__bar {
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+    }
+
+    .menu {
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+    }
   }
 
   @media (min-width: 861px) {

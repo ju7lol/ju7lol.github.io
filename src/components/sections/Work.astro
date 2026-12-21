@@ -60,6 +60,10 @@ const t = useTranslations();
   }
 
   @media (max-width: 960px) {
+    .work__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .work__title,
     .work__intro {
       grid-column: 1 / -1;

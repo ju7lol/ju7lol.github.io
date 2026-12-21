@@ -154,6 +154,27 @@ const t = useTranslations().experience;
   }
 
   @media (max-width: 560px) {
+    .xp {
+      padding: 1rem 1rem 1.25rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .xp__logo {
+      border-radius: var(--radius-md);
+    }
+
+    .xp__body {
+      padding-inline: 0.25rem;
+    }
+
+    .xp__meta {
+      gap: 0.35rem 0.75rem;
+    }
+
+    .xp__sep {
+      display: none;
+    }
+
     .xp__items {
       grid-template-columns: 1fr;
     }

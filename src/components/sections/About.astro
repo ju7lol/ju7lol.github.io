@@ -131,6 +131,10 @@ const focusTones = ['var(--sky), var(--lavender)', 'var(--mint), var(--lime)', '
   }
 
   @media (max-width: 960px) {
+    .about__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .about__aside,
     .about__body {
       grid-column: 1 / -1;

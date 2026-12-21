@@ -295,8 +295,8 @@ const marquee = [...t.hero.disciplines, ...t.hero.disciplines];
     .hero__visual {
       grid-column: 1;
       grid-row: 1;
-      width: min(100%, 520px);
-      margin: 0 auto -12%;
+      width: min(80%, 420px);
+      margin: 0 auto -10%;
       justify-self: center;
     }
 
@@ -320,9 +320,26 @@ const marquee = [...t.hero.disciplines, ...t.hero.disciplines];
   }
 
   @media (max-width: 480px) {
+    .hero {
+      padding-top: 4.75rem;
+      padding-bottom: 1.25rem;
+    }
+
     .hero__visual {
-      width: 112%;
-      margin: 0 -6% -14%;
+      width: 86%;
+      margin: 0 auto -14%;
+    }
+
+    .hero__title {
+      font-size: clamp(2.7rem, 0.9rem + 9.5vw, 3.6rem);
+    }
+
+    .hero__lead {
+      font-size: 1rem;
+    }
+
+    .hero__bottom {
+      margin-top: 1.75rem;
     }
 
     .hero__actions :global(.btn) {

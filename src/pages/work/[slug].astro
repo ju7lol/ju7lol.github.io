@@ -465,6 +465,10 @@ const jsonLd = [
   }
 
   @media (max-width: 960px) {
+    .case__overview {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .case__overview > div:first-child,
     .case__overview-text {
       grid-column: 1 / -1;

@@ -448,6 +448,10 @@ const first = items[0]!;
 
   /* ---- Mobile / portrait tablet: accordion ---------------------------- */
   @media (max-width: 860px) {
+    .caps__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .caps__list {
       grid-column: 1 / -1;
     }
