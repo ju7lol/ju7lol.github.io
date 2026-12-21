@@ -1,9 +1,9 @@
-import { en, type Dictionary } from './en';
+import { es, type Dictionary } from './es';
 
-export type Locale = 'en';
+export type Locale = 'es';
 
-const dictionaries: Record<Locale, Dictionary> = { en };
+const dictionaries: Record<Locale, Dictionary> = { es };
 
-export function useTranslations(locale: Locale = 'en'): Dictionary {
+export function useTranslations(locale: Locale = 'es'): Dictionary {
   return dictionaries[locale];
 }

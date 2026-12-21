@@ -1,15 +1,13 @@
 ---
+import { useTranslations } from '../../i18n';
+
 interface Props {
   kind: 'screenshot' | 'concept' | 'pending';
   class?: string;
 }
 
 const { kind, class: className } = Astro.props;
-const labels = {
-  screenshot: 'Product screenshot',
-  concept: 'Interface concept',
-  pending: 'Screenshot placeholder',
-} as const;
+const labels = useTranslations().media;
 ---
 
 <span class:list={['media-badge', `media-badge--${kind}`, className]}>

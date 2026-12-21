@@ -10,10 +10,10 @@ interface Props {
 const { project } = Astro.props;
 
 const nav = [
-  { icon: 'home', label: 'Residences' },
-  { icon: 'users', label: 'Members' },
-  { icon: 'shield', label: 'Access' },
-  { icon: 'id', label: 'Credentials' },
+  { icon: 'home', label: 'Residencias' },
+  { icon: 'users', label: 'Miembros' },
+  { icon: 'shield', label: 'Accesos' },
+  { icon: 'id', label: 'Credenciales' },
 ] as const;
 
 /* Decorative QR-like matrix: deterministic so builds are stable. */
@@ -67,7 +67,7 @@ const rows = [0, 1, 2, 3, 4];
         </aside>
         <div class="rv__main">
           <div class="rv__main-head">
-            <span class="rv__title">Access control</span>
+            <span class="rv__title">Control de acceso</span>
             <span class="rv__pill"><Icon name="plus" size={10} strokeWidth={2.2} /></span>
           </div>
           <div class="rv__rows">
@@ -96,7 +96,7 @@ const rows = [0, 1, 2, 3, 4];
     <div class="rv__phone">
       <div class="rv__notch"></div>
       <div class="rv__screen">
-        <p class="rv__screen-label">Access credential</p>
+        <p class="rv__screen-label">Credencial de acceso</p>
         <div class="rv__qr">
           <svg viewBox={`0 0 ${size} ${size}`} shape-rendering="crispEdges">
             {finders.map(([fx, fy]) => (
@@ -121,9 +121,9 @@ const rows = [0, 1, 2, 3, 4];
 
   <!-- Floating capability chips -->
   <div class="rv__layer" style="--depth:1.7">
-    <span class="rv__float rv__float--a"><Icon name="qr" size={14} /> QR access</span>
-    <span class="rv__float rv__float--b"><Icon name="shield" size={14} /> PIN access</span>
-    <span class="rv__float rv__float--c"><Icon name="id" size={14} /> Global credentials</span>
+    <span class="rv__float rv__float--a"><Icon name="qr" size={14} /> Acceso QR</span>
+    <span class="rv__float rv__float--b"><Icon name="shield" size={14} /> Acceso con PIN</span>
+    <span class="rv__float rv__float--c"><Icon name="id" size={14} /> Credenciales globales</span>
   </div>
 </div>
 

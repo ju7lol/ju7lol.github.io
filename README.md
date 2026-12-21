@@ -44,7 +44,7 @@ src/
   data/
     site.ts          Identity, production URL, SEO copy and contact channels (single source of truth)
     projects.ts      Selected Work / case-study content, screenshots and screenshot slots
-  i18n/en.ts         All interface copy (add es.ts with the same shape to translate)
+  i18n/es.ts         All interface copy (Spanish)
   lib/seo.ts         JSON-LD builders (Person, WebSite, CreativeWork)
   pages/
     index.astro      Home

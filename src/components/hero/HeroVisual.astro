@@ -1,10 +1,12 @@
 ---
 import Icon from '../ui/Icon.astro';
+import { useTranslations } from '../../i18n';
 
+const t = useTranslations();
 const tiles = [
   { icon: 'web', label: 'Web', accent: 'var(--sky)' },
   { icon: 'api', label: 'API', accent: 'var(--lavender)' },
-  { icon: 'mobile', label: 'Mobile', accent: 'var(--bubblegum)' },
+  { icon: 'mobile', label: 'Móvil', accent: 'var(--bubblegum)' },
   { icon: 'backend', label: 'Backend', accent: 'var(--mint)' },
 ] as const;
 ---
@@ -23,9 +25,9 @@ const tiles = [
     <div class="hv__card">
       <div class="hv__card-head">
         <span class="hv__card-dot"></span>
-        <span>idea</span>
+        <span>{t.hero.visual.from}</span>
         <span class="hv__card-arrow"><Icon name="arrow" size={12} strokeWidth={2} /></span>
-        <span>experience</span>
+        <span>{t.hero.visual.to}</span>
       </div>
       <div class="hv__tiles">
         {
@@ -41,12 +43,6 @@ const tiles = [
         }
       </div>
       <div class="hv__progress"><span></span></div>
-    </div>
-  </div>
-
-  <div class="hv__layer" style="--depth:2">
-    <div class="hv__lens">
-      <Icon name="plus" size={28} strokeWidth={1.25} />
     </div>
   </div>
 </div>
@@ -243,32 +239,6 @@ const tiles = [
     animation: progress 7s var(--ease-in-out) infinite;
   }
 
-  /* ---- Liquid glass lens ---------------------------------------------- */
-  .hv__lens {
-    position: absolute;
-    left: 6%;
-    bottom: 10%;
-    display: grid;
-    place-items: center;
-    width: 22%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    color: light-dark(#8a909b, rgb(255 255 255 / 0.75));
-    background: radial-gradient(circle at 50% 40%, transparent, var(--hi-soft) 70%, var(--hi));
-    border: 1px solid var(--hi);
-    box-shadow:
-      inset 0 2px 1px var(--hi-strong),
-      inset 0 -6px 14px var(--hi-soft),
-      0 18px 40px -14px var(--shadow-deep);
-    -webkit-backdrop-filter: blur(3px) saturate(160%) contrast(1.05);
-    backdrop-filter: blur(3px) saturate(160%) contrast(1.05);
-    animation: lens-float 11s var(--ease-in-out) infinite alternate;
-  }
-
-  .hv__lens :global(svg) {
-    filter: drop-shadow(0 2px 6px rgb(30 32 40 / 0.35));
-  }
-
   /* ---- Keyframes ------------------------------------------------------- */
   @keyframes pane-float {
     to {
@@ -285,12 +255,6 @@ const tiles = [
   @keyframes card-float {
     to {
       translate: 0 -10px;
-    }
-  }
-
-  @keyframes lens-float {
-    to {
-      translate: 18px -12px;
     }
   }
 

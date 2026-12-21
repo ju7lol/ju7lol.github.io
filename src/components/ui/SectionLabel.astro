@@ -1,6 +1,6 @@
 ---
 interface Props {
-  index: string;
+  index?: string;
   label: string;
   class?: string;
 }
@@ -10,7 +10,13 @@ const { index, label, class: className } = Astro.props;
 
 <p class:list={['section-label eyebrow', className]}>
   <span class="section-label__dot" aria-hidden="true"></span>
-  <span class="section-label__index">{index}</span>
-  <span aria-hidden="true">—</span>
+  {
+    index && (
+      <>
+        <span class="section-label__index">{index}</span>
+        <span aria-hidden="true">—</span>
+      </>
+    )
+  }
   <span>{label}</span>
 </p>

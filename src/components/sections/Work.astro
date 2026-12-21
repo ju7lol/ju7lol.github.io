@@ -2,7 +2,9 @@
 import SectionLabel from '../ui/SectionLabel.astro';
 import ProjectFeature from '../work/ProjectFeature.astro';
 import { useTranslations } from '../../i18n';
+import ExperienceCard from '../work/ExperienceCard.astro';
 import { projects } from '../../data/projects';
+import { experience } from '../../data/experience';
 
 const t = useTranslations();
 ---
@@ -20,6 +22,13 @@ const t = useTranslations();
     </header>
 
     {projects.map((project) => <ProjectFeature project={project} total={projects.length} />)}
+
+    <div class="work__experience">
+      <div data-reveal>
+        <SectionLabel label={t.experience.label} />
+      </div>
+      {experience.map((item) => <ExperienceCard item={item} />)}
+    </div>
   </div>
 </section>
 
@@ -42,6 +51,12 @@ const t = useTranslations();
 
   .work__intro {
     grid-column: 9 / -1;
+  }
+
+  .work__experience {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--section-y);
   }
 
   @media (max-width: 960px) {

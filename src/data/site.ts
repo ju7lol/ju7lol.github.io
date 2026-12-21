@@ -28,6 +28,8 @@ export interface SiteConfig {
   /** Production origin without trailing slash, e.g. https://example.com. Enables canonical, OG URLs and sitemap. */
   url: string;
   locale: string;
+  /** Open Graph locale, e.g. es_LA. */
+  ogLocale: string;
   seo: {
     title: string;
     /** Path inside /public. Only emitted as an absolute URL once `url` is set. */
@@ -44,16 +46,17 @@ export const site: SiteConfig = {
   person: {
     name: '', // PLACEHOLDER: your full name
     handle: 'ju7lol', // PROVISIONAL: from the repository / Git user name
-    jobTitle: 'Software Developer',
+    jobTitle: 'Desarrollador de software',
     description:
-      'Independent developer designing and building websites, web applications and digital products that combine functionality, technology and creativity.',
+      'Desarrollador independiente que diseña y desarrolla sitios web, aplicaciones web y productos digitales que combinan funcionalidad, tecnología y creatividad.',
   },
   url: '', // PLACEHOLDER: production domain, e.g. https://your-domain.com
-  locale: 'en',
+  locale: 'es',
+  ogLocale: 'es_LA',
   seo: {
-    title: 'Independent Developer & Creator',
+    title: 'Desarrollador independiente y creador',
     ogImage: '/og.png',
-    ogImageAlt: 'Ideas into digital experiences — portfolio of an independent developer and creator.',
+    ogImageAlt: 'Ideas hechas experiencias digitales: portafolio de un desarrollador independiente y creador.',
     twitterHandle: '', // PLACEHOLDER: @handle
   },
   email: 'ju7lol@outlook.com',
@@ -90,7 +93,7 @@ const requiredSocials: SocialId[] = ['github', 'linkedin'];
 export const channels: ContactChannel[] = [
   {
     id: 'email',
-    label: 'Email',
+    label: 'Correo',
     href: site.email ? `mailto:${site.email}` : '',
     display: site.email,
     required: true,
