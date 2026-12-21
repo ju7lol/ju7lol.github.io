@@ -11,7 +11,7 @@ const t = useTranslations();
 
 <section class="section work" id="work" aria-labelledby="work-title">
   <div class="container">
-    <header class="work__head">
+    <header class="work__head" data-snap>
       <div data-reveal>
         <SectionLabel index="03" label={t.work.label} />
       </div>
@@ -23,7 +23,7 @@ const t = useTranslations();
 
     {projects.map((project) => <ProjectFeature project={project} total={projects.length} />)}
 
-    <div class="work__experience">
+    <div class="work__experience" data-snap>
       <div data-reveal>
         <SectionLabel label={t.experience.label} />
       </div>

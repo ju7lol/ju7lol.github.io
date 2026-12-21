@@ -8,7 +8,7 @@ const { headline } = t.hero;
 const marquee = [...t.hero.disciplines, ...t.hero.disciplines];
 ---
 
-<section class="hero" id="top" aria-labelledby="hero-title" data-anim-scope>
+<section class="hero" id="top" data-snap aria-labelledby="hero-title" data-anim-scope>
   <div class="container hero__grid">
     <div class="hero__copy">
       <p class="hero__eyebrow eyebrow glass">
@@ -127,8 +127,8 @@ const marquee = [...t.hero.disciplines, ...t.hero.disciplines];
   .hero__line {
     display: block;
     overflow: hidden;
-    padding: 0 0.15em 0.12em;
-    margin: 0 -0.15em -0.12em;
+    padding: 0 0.15em 0.28em;
+    margin: 0 -0.15em -0.28em;
   }
 
   .hero__line > span {
@@ -139,7 +139,7 @@ const marquee = [...t.hero.disciplines, ...t.hero.disciplines];
 
   .hero__accent {
     font-size: 1.08em;
-    line-height: 0.9;
+    line-height: 1.02;
     background-size: 200% 100%;
     animation: aurora-pan 4.5s var(--ease-in-out) 0.6s both;
   }
