@@ -1,36 +1,32 @@
 ---
 import Icon from '../ui/Icon.astro';
-import { useTranslations } from '../../i18n';
-import { displayName, activeChannels } from '../../data/site';
+import { es as t } from '../../i18n/es';
+import { displayName, channels } from '../../data/site';
 
-const t = useTranslations();
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <div class="container footer__inner">
     <p class="footer__meta">
-      
       © {year} {displayName} — {t.footer.rights}
     </p>
 
-    {
-      activeChannels.length > 0 && (
-        <ul class="footer__links" role="list">
-          {activeChannels.map((c) => (
-            <li>
-              <a
-                href={c.href}
-                target={c.id === 'email' ? undefined : '_blank'}
-                rel={c.id === 'email' ? undefined : 'noopener noreferrer me'}
-              >
-                {c.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
+    <ul class="footer__links" role="list">
+      {
+        channels.map((c) => (
+          <li>
+            <a
+              href={c.href}
+              target={c.id === 'email' ? undefined : '_blank'}
+              rel={c.id === 'email' ? undefined : 'noopener noreferrer me'}
+            >
+              {c.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
 
     <a href="#top" class="footer__top">
       {t.footer.backToTop}

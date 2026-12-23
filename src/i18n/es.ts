@@ -75,7 +75,6 @@ export const es = {
   media: {
     screenshot: 'Captura del producto',
     concept: 'Concepto de interfaz',
-    pending: 'Espacio para captura',
   },
   capabilities: {
     label: 'Servicios',
@@ -131,15 +130,10 @@ export const es = {
     headline: { before: '¿Tienes algo', accent: 'en mente?' },
     supporting: 'Hagamos realidad tu idea.',
     cta: 'Contáctame',
-    pendingCta: 'Datos de contacto próximamente',
     channelsTitle: 'Dónde encontrarme',
-    placeholder: 'Pendiente',
-    pendingHint: 'Solo en desarrollo: añade datos reales en src/data/site.ts. Los canales vacíos se ocultan en producción.',
   },
   footer: {
     rights: 'Diseñado y desarrollado de forma independiente.',
     backToTop: 'Volver arriba',
   },
 } as const;
-
-export type Dictionary = typeof es;

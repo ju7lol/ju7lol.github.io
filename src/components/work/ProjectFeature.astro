@@ -2,7 +2,7 @@
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 import ProjectStage from './ProjectStage.astro';
-import { useTranslations } from '../../i18n';
+import { es as t } from '../../i18n/es';
 import { caseStudyPath, type Project } from '../../data/projects';
 
 interface Props {
@@ -14,7 +14,6 @@ interface Props {
 }
 
 const { project, total, headingLevel = 'h3', showCta = true } = Astro.props;
-const t = useTranslations();
 const [toneA] = project.palette;
 const Heading = headingLevel;
 ---

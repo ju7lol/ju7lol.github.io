@@ -1,13 +1,13 @@
 ---
-import { useTranslations } from '../../i18n';
+import { es } from '../../i18n/es';
 
 interface Props {
-  kind: 'screenshot' | 'concept' | 'pending';
+  kind: 'screenshot' | 'concept';
   class?: string;
 }
 
 const { kind, class: className } = Astro.props;
-const labels = useTranslations().media;
+const labels = es.media;
 ---
 
 <span class:list={['media-badge', `media-badge--${kind}`, className]}>
@@ -49,15 +49,5 @@ const labels = useTranslations().media;
   .media-badge--concept .media-badge__dot {
     background: transparent;
     border: 1.5px dashed var(--ink-faint);
-  }
-
-  .media-badge--pending {
-    color: var(--ink-muted);
-    border-style: dashed;
-    border-color: var(--line-strong);
-  }
-
-  .media-badge--pending .media-badge__dot {
-    background: var(--line-strong);
   }
 </style>

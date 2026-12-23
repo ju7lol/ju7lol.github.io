@@ -1,8 +1,6 @@
 ---
 import SectionLabel from '../ui/SectionLabel.astro';
-import { useTranslations } from '../../i18n';
-
-const t = useTranslations();
+import { es as t } from '../../i18n/es';
 
 const words = t.about.statement.flatMap((segment) =>
   segment.text.split(' ').map((word) => ({ word, accent: 'accent' in segment && segment.accent === true })),

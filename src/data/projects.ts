@@ -15,14 +15,6 @@ export interface ProjectScreenshot {
   caption?: string;
 }
 
-/** A planned screenshot. Rendered as a labelled slot in dev until a real capture replaces it. */
-export interface MediaSlot {
-  platform: MediaPlatform;
-  label: string;
-  /** Suggested location for the real file. */
-  file: string;
-}
-
 export interface ContributionArea {
   title: string;
   icon: IconName;
@@ -53,7 +45,6 @@ export interface Project {
   /** Illustrative mockup shown (and labelled "Interface concept") while no real screenshots exist. */
   visual?: ProjectVisualKey;
   screenshots: ProjectScreenshot[];
-  mediaSlots: MediaSlot[];
   link?: { href: string; label: string };
 }
 
@@ -154,14 +145,7 @@ export const projects: Project[] = [
     // import webAccess from '../assets/work/rori/web-access.png';
     // { platform: 'web', src: webAccess, alt: 'RORI web platform — access control view' }
     screenshots: [],
-    mediaSlots: [
-      { platform: 'web', label: 'Plataforma web — vista general', file: 'src/assets/work/rori/web-overview.png' },
-      { platform: 'web', label: 'Plataforma web — control de acceso', file: 'src/assets/work/rori/web-access.png' },
-      { platform: 'mobile', label: 'App móvil — credencial', file: 'src/assets/work/rori/mobile-credential.png' },
-      { platform: 'mobile', label: 'App móvil — acceso QR / PIN', file: 'src/assets/work/rori/mobile-access.png' },
-    ],
   },
 ];
 
-export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 export const caseStudyPath = (project: Project) => `/work/${project.slug}/`;

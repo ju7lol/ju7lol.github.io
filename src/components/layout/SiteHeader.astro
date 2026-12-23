@@ -1,6 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
-import { useTranslations } from '../../i18n';
+import { es as t } from '../../i18n/es';
 import { displayName } from '../../data/site';
 
 interface Props {
@@ -9,7 +9,6 @@ interface Props {
 }
 
 const { anchorBase = '' } = Astro.props;
-const t = useTranslations();
 const brand = displayName;
 const homeHref = anchorBase ? '/' : '#top';
 const contactHref = `${anchorBase}#contact`;

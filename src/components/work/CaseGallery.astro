@@ -3,25 +3,21 @@ import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
 import MediaBadge from './MediaBadge.astro';
 import type { MediaPlatform, Project } from '../../data/projects';
-import { useTranslations } from '../../i18n';
+import { es as t } from '../../i18n/es';
 
 interface Props {
   project: Project;
 }
 
 const { project } = Astro.props;
-const t = useTranslations();
-const isDev = import.meta.env.DEV;
 
 const groups = (['web', 'mobile'] as MediaPlatform[])
   .map((platform) => ({
     platform,
     title: platform === 'web' ? t.caseStudy.web : t.caseStudy.mobile,
     shots: project.screenshots.filter((s) => s.platform === platform),
-    // Only show slots for platforms that still lack real captures.
-    slots: isDev ? project.mediaSlots.filter((s) => s.platform === platform) : [],
   }))
-  .filter((g) => g.shots.length > 0 || g.slots.length > 0);
+  .filter((g) => g.shots.length > 0);
 ---
 
 {
@@ -56,26 +52,6 @@ const groups = (['web', 'mobile'] as MediaPlatform[])
                 </figcaption>
               </figure>
             ))}
-            {group.shots.length === 0 &&
-              group.slots.map((slot, i) => (
-                <figure class="frame frame--slot" data-reveal="scale" style={`--reveal-i:${i}`}>
-                  {group.platform === 'web' && (
-                    <div class="frame__bar" aria-hidden="true">
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                  )}
-                  <div class="frame__slot">
-                    <Icon name="plus" size={22} />
-                    <strong>{slot.label}</strong>
-                    <code>{slot.file}</code>
-                  </div>
-                  <figcaption>
-                    <MediaBadge kind="pending" />
-                  </figcaption>
-                </figure>
-              ))}
           </div>
         </div>
       ))}
@@ -160,41 +136,5 @@ const groups = (['web', 'mobile'] as MediaPlatform[])
     padding: 0.9rem 1rem 1rem;
     font-size: var(--text-sm);
     color: var(--ink-muted);
-  }
-
-  .frame--slot {
-    background: var(--hi-soft);
-    box-shadow: none;
-    border: 1.5px dashed var(--line-strong);
-  }
-
-  .frame__slot {
-    display: grid;
-    place-items: center;
-    align-content: center;
-    gap: 0.5rem;
-    min-height: 14rem;
-    padding: 1.5rem;
-    text-align: center;
-    color: var(--ink-muted);
-    background:
-      radial-gradient(60% 60% at 30% 30%, var(--fill), transparent),
-      radial-gradient(50% 50% at 75% 70%, var(--fill), transparent);
-  }
-
-  .gallery__group--mobile .frame__slot {
-    aspect-ratio: 9 / 18;
-    min-height: 0;
-    border-radius: 26px;
-  }
-
-  .frame__slot strong {
-    font-size: var(--text-sm);
-    color: var(--ink);
-  }
-
-  .frame__slot code {
-    font-size: 0.7rem;
-    word-break: break-all;
   }
 </style>

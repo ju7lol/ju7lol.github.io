@@ -5,10 +5,9 @@ import '../styles/global.css';
 import AmbientBackground from '../components/layout/AmbientBackground.astro';
 import SiteHeader from '../components/layout/SiteHeader.astro';
 import SiteFooter from '../components/layout/SiteFooter.astro';
-import { site, displayName, absoluteUrl, missingIdentityFields } from '../data/site';
+import { site, displayName, absoluteUrl } from '../data/site';
 import { siteGraph, toJsonLd } from '../lib/seo';
-import { reportMissingIdentity } from '../lib/report';
-import { useTranslations } from '../i18n';
+import { es as t } from '../i18n/es';
 
 interface Props {
   /** Page-specific title; the site title is used on the home page. */
@@ -32,9 +31,6 @@ const fullTitle = title ? `${title} — ${displayName}` : `${displayName} — ${
 const canonical = absoluteUrl(Astro.url.pathname);
 const ogImage = absoluteUrl(site.seo.ogImage);
 const structuredData = toJsonLd([...siteGraph(), ...jsonLd]);
-
-reportMissingIdentity(missingIdentityFields());
-const t = useTranslations();
 ---
 
 <!doctype html>
@@ -50,29 +46,27 @@ const t = useTranslations();
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {canonical && <link rel="canonical" href={canonical} />}
-    {canonical && <link rel="sitemap" href={absoluteUrl('/sitemap-index.xml')} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={displayName} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={site.ogLocale} />
-    {canonical && <meta property="og:url" content={canonical} />}
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    {ogImage && <meta property="og:image:width" content="1200" />}
-    {ogImage && <meta property="og:image:height" content="630" />}
-    {ogImage && <meta property="og:image:alt" content={site.seo.ogImageAlt} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.seo.ogImageAlt} />
 
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    {ogImage && <meta name="twitter:image" content={ogImage} />}
-    {ogImage && <meta name="twitter:image:alt" content={site.seo.ogImageAlt} />}
-    {site.seo.twitterHandle && <meta name="twitter:site" content={site.seo.twitterHandle} />}
-    {site.seo.twitterHandle && <meta name="twitter:creator" content={site.seo.twitterHandle} />}
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={site.seo.ogImageAlt} />
 
-    {structuredData && <script type="application/ld+json" set:html={structuredData} />}
+    <script type="application/ld+json" set:html={structuredData} />
 
     <script is:inline>
       (() => {

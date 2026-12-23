@@ -9,7 +9,7 @@ import ProjectLayers from '../../components/work/ProjectLayers.astro';
 import CaseGallery from '../../components/work/CaseGallery.astro';
 import { projects, caseStudyPath, type Project } from '../../data/projects';
 import { creativeWork } from '../../lib/seo';
-import { useTranslations } from '../../i18n';
+import { es as t } from '../../i18n/es';
 
 export const getStaticPaths = (() =>
   projects.map((project) => ({ params: { slug: project.slug }, props: { project } }))) satisfies GetStaticPaths;
@@ -19,8 +19,8 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const t = useTranslations();
 const cs = t.caseStudy;
+const hasScreenshots = project.screenshots.length > 0;
 
 const description = `${project.summary} ${project.contribution}`;
 const stackNames = project.stack.map((s) => s.name);
@@ -79,7 +79,7 @@ const jsonLd = [
 
     <div class="container case__stage">
       <ProjectStage project={project} eager />
-      {project.screenshots.length === 0 && project.visual && <p class="case__note">{cs.conceptNote}</p>}
+      {!hasScreenshots && project.visual && <p class="case__note">{cs.conceptNote}</p>}
     </div>
 
     <section class="section container case__overview" aria-labelledby="overview-title">
@@ -135,7 +135,7 @@ const jsonLd = [
     </section>
 
     {
-      (project.screenshots.length > 0 || import.meta.env.DEV) && (
+      hasScreenshots && (
         <section class="section container" aria-labelledby="product-title">
           <div class="case__section-head">
             <div data-reveal>
@@ -153,7 +153,7 @@ const jsonLd = [
     <section class="section container case__architecture" aria-labelledby="architecture-title">
       <div class="case__section-head">
         <div data-reveal>
-          <SectionLabel index={project.screenshots.length > 0 || import.meta.env.DEV ? '04' : '03'} label={cs.architecture.label} />
+          <SectionLabel index={hasScreenshots ? '04' : '03'} label={cs.architecture.label} />
         </div>
         <h2 id="architecture-title" class="heading" data-reveal style="--reveal-i:1">
           {cs.architecture.heading} <em class="serif aurora-text">{cs.architecture.accent}</em>

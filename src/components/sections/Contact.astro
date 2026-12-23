@@ -1,12 +1,8 @@
 ---
 import SectionLabel from '../ui/SectionLabel.astro';
 import Icon from '../ui/Icon.astro';
-import { useTranslations } from '../../i18n';
-import { activeChannels, pendingChannels, primaryContact } from '../../data/site';
-
-const t = useTranslations();
-const isDev = import.meta.env.DEV;
-const ctaIsExternal = primaryContact ? primaryContact.id !== 'email' : false;
+import { es as t } from '../../i18n/es';
+import { site, channels } from '../../data/site';
 ---
 
 <section class="section contact" id="contact" aria-labelledby="contact-title" data-anim-scope>
@@ -27,88 +23,49 @@ const ctaIsExternal = primaryContact ? primaryContact.id !== 'email' : false;
     <p class="lead contact__lead" data-reveal style="--reveal-i:2">{t.contact.supporting}</p>
 
     <div class="contact__cta-wrap" data-reveal="scale" style="--reveal-i:3">
-      {
-        primaryContact ? (
-          <a
-            href={primaryContact.href}
-            class="liquid-cta"
-            data-magnetic
-            target={ctaIsExternal ? '_blank' : undefined}
-            rel={ctaIsExternal ? 'noopener noreferrer' : undefined}
-          >
-            <span class="liquid-cta__blobs" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
-            <span class="liquid-cta__label">{t.contact.cta}</span>
-            <span class="liquid-cta__icon" aria-hidden="true">
-              <Icon name={primaryContact.id === 'email' ? 'email' : 'arrow'} size={20} strokeWidth={2} />
-            </span>
-          </a>
-        ) : (
-          <p class="liquid-cta liquid-cta--pending" aria-disabled="true">
-            <span class="liquid-cta__blobs" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
-            <span class="liquid-cta__label">{t.contact.pendingCta}</span>
-            <span class="liquid-cta__icon" aria-hidden="true">
-              <Icon name="email" size={20} strokeWidth={2} />
-            </span>
-          </p>
-        )
-      }
-      {primaryContact?.id === 'email' && <p class="contact__address">{primaryContact.display}</p>}
+      <a href={`mailto:${site.email}`} class="liquid-cta" data-magnetic>
+        <span class="liquid-cta__blobs" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+        <span class="liquid-cta__label">{t.contact.cta}</span>
+        <span class="liquid-cta__icon" aria-hidden="true">
+          <Icon name="email" size={20} strokeWidth={2} />
+        </span>
+      </a>
+      <p class="contact__address">{site.email}</p>
     </div>
 
-    {
-      (activeChannels.length > 0 || isDev) && (
-        <div class="contact__channels" data-reveal style="--reveal-i:4">
-          <p class="eyebrow">{t.contact.channelsTitle}</p>
-          <ul role="list">
-            {activeChannels.map((channel) => {
-              const external = channel.id !== 'email';
-              return (
-                <li>
-                  <a
-                    href={channel.href}
-                    class="channel glass"
-                    data-sheen
-                    target={external ? '_blank' : undefined}
-                    rel={external ? 'noopener noreferrer me' : undefined}
-                  >
-                    <span class="channel__icon">
-                      <Icon name={channel.id} size={18} />
-                    </span>
-                    <span class="channel__text">
-                      <span class="channel__label">{channel.label}</span>
-                      <span class="channel__value">{channel.display}</span>
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-            {isDev &&
-              pendingChannels.map((channel) => (
-                <li>
-                  <span class="channel channel--pending">
-                    <span class="channel__icon">
-                      <Icon name={channel.id} size={18} />
-                    </span>
-                    <span class="channel__text">
-                      <span class="channel__label">{channel.label}</span>
-                      <span class="channel__value">{t.contact.placeholder}</span>
-                    </span>
+    <div class="contact__channels" data-reveal style="--reveal-i:4">
+      <p class="eyebrow">{t.contact.channelsTitle}</p>
+      <ul role="list">
+        {
+          channels.map((channel) => {
+            const external = channel.id !== 'email';
+            return (
+              <li>
+                <a
+                  href={channel.href}
+                  class="channel glass"
+                  data-sheen
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer me' : undefined}
+                >
+                  <span class="channel__icon">
+                    <Icon name={channel.id} size={18} />
                   </span>
-                </li>
-              ))}
-          </ul>
-          {isDev && pendingChannels.length > 0 && <p class="contact__hint">{t.contact.pendingHint}</p>}
-        </div>
-      )
-    }
+                  <span class="channel__text">
+                    <span class="channel__label">{channel.label}</span>
+                    <span class="channel__value">{channel.display}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -251,16 +208,6 @@ const ctaIsExternal = primaryContact ? primaryContact.id !== 'email' : false;
     }
   }
 
-  .liquid-cta--pending {
-    cursor: default;
-    color: var(--ink-muted);
-  }
-
-  .liquid-cta--pending .liquid-cta__icon {
-    background: var(--ink-faint);
-    box-shadow: none;
-  }
-
   .contact__cta-wrap {
     display: grid;
     justify-items: center;
@@ -308,14 +255,8 @@ const ctaIsExternal = primaryContact ? primaryContact.id !== 'email' : false;
     transition: transform var(--dur-base) var(--ease-out);
   }
 
-  a.channel:hover {
+  .channel:hover {
     transform: translateY(-3px);
-  }
-
-  .channel--pending {
-    border: 1px dashed var(--line-strong);
-    box-shadow: none;
-    opacity: 0.6;
   }
 
   .channel__icon {
@@ -344,11 +285,6 @@ const ctaIsExternal = primaryContact ? primaryContact.id !== 'email' : false;
   .channel__value {
     font-size: var(--text-sm);
     font-weight: 600;
-  }
-
-  .contact__hint {
-    font-size: var(--text-xs);
-    color: var(--ink-faint);
   }
 
   /* ---- Horizon glow ---------------------------------------------------- */

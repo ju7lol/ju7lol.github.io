@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
-import { useTranslations } from '../../i18n';
+import { es } from '../../i18n/es';
 import type { Experience } from '../../data/experience';
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { item } = Astro.props;
-const t = useTranslations().experience;
+const t = es.experience;
 ---
 
 <article class="xp glass" aria-labelledby={`xp-${item.id}`} data-reveal>

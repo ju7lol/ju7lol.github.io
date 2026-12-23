@@ -2,9 +2,7 @@
 import SectionLabel from '../ui/SectionLabel.astro';
 import Icon from '../ui/Icon.astro';
 import type { IconName } from '../ui/icons';
-import { useTranslations } from '../../i18n';
-
-const t = useTranslations();
+import { es as t } from '../../i18n/es';
 
 const visuals: Record<string, { icon: IconName; c1: string; c2: string }> = {
   web: { icon: 'web', c1: '#65C9ED', c2: '#D9E8FF' },

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ju7lol.github.io/sitemap-index.xml
