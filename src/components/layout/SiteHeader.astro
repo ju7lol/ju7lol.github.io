@@ -1,8 +1,5 @@
 ---
-import { Image } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
-import logoLight from '../../assets/brand/logo-light.png';
-import logoDark from '../../assets/brand/logo-dark.png';
 import { useTranslations } from '../../i18n';
 import { displayName } from '../../data/site';
 
@@ -21,8 +18,7 @@ const contactHref = `${anchorBase}#contact`;
 <header class="header" data-header>
   <nav class="header__bar glass" aria-label={t.nav.primary}>
     <a href={homeHref} class="header__brand" aria-label={`${brand} — ${t.nav.home}`}>
-      <Image src={logoLight} alt="" class="header__logo header__logo--light" height={80} loading="eager" />
-      <Image src={logoDark} alt="" class="header__logo header__logo--dark" height={80} loading="eager" />
+      <span class="header__brand-text">{brand}</span>
     </a>
 
     <div class="header__links" data-nav-links>
@@ -131,21 +127,6 @@ const contactHref = `${anchorBase}#contact`;
     font-weight: 700;
     font-size: var(--text-sm);
     letter-spacing: -0.01em;
-  }
-
-  .header__brand :global(.header__logo) {
-    display: block;
-    width: auto;
-    height: 2.5rem;
-  }
-
-  .header__brand :global(.header__logo--dark),
-  :global([data-theme='dark']) .header__brand :global(.header__logo--light) {
-    display: none;
-  }
-
-  :global([data-theme='dark']) .header__brand :global(.header__logo--dark) {
-    display: block;
   }
 
   .header__links {
